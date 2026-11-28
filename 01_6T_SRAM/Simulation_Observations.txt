@@ -1,34 +1,24 @@
+PROJECT: 6T SRAM Cell — Evidence-qualified observations
 
-PROJECT: 6T SRAM Cell Design and Simulation
+Historical simulator: LTspice 26.0.1 for Windows
+Supply: 1.8 V
+Transient interval: 0 to 16 ns
+Device models: generic Level-1 NMOS and PMOS
 
-Software: LTspice
-Circuit: 6-Transistor SRAM Cell
-Simulation: Transient Analysis
-Supply Voltage: 1.8 V
-Simulation Duration: 16 ns
+EVIDENCE STATUS
+The archived LTspice log records completion of a transient analysis and that the operating point was skipped by the transient/UIC setup. The log does not contain Q, QB, WL, BL or BLB measurements. The binary raw waveform has not been independently decoded in this work.
 
-OBSERVATIONS:
+The following are EXPECTED BY THE SOURCE SCHEDULE, NOT VERIFIED MEASUREMENTS:
+1. Write is scheduled with WL=HIGH and WE=HIGH from approximately 1 ns to 5 ns; BL driver is fixed LOW and BLB driver HIGH.
+2. Hold is scheduled with WL=LOW between active phases.
+3. Precharge is requested with PRE=HIGH from approximately 6.1 ns to 9 ns. Whether BL/BLB actually reach the expected level must be checked in the waveform.
+4. Read is scheduled with WL=HIGH and WE=LOW from approximately 9.1 ns to 13 ns. Confirm a read through BL/BLB differential and storage-node disturbance.
 
-1. WRITE OPERATION:
-The wordline is enabled.
-BL is driven LOW and BLB is driven HIGH.
-The SRAM storage nodes settle to complementary logic states.
+MEASURED VALUES TABLE
+No numeric values at exact times are reported because the original binary waveform has not yet been exported and decoded. Do not infer measurements from source timing or the screenshot alone.
 
-2. HOLD OPERATION:
-The wordline is disabled.
-The storage nodes retain their previous logic states.
+NEXT VALIDATION
+Open the historical netlist in LTspice, run transient analysis, export V(Q), V(QB), V(WL), V(BL), V(BLB), V(WE), and V(PRE) to CSV, then document exact time samples and the extraction script.
 
-3. PRECHARGE OPERATION:
-Both bitlines are charged HIGH before the read operation.
-
-4. READ OPERATION:
-The wordline is enabled again.
-BL discharges while BLB remains HIGH.
-This demonstrates the expected read behaviour for the stored data.
-
-SIMULATION MODEL:
-Generic Level-1 NMOS and PMOS models.
-
-LIMITATION:
-This is an educational simulation and does not use an actual
-16-nm FinFET technology model.
+LIMITATION
+Generic Level-1 devices are educational models and do not represent a foundry PDK or a 16-nm FinFET process.
