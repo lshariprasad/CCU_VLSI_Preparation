@@ -33,19 +33,27 @@ A conventional 6T SRAM bitcell contains two cross-coupled CMOS inverters and two
 
 Check individual netlists: historical Experiment 2C uses a 4 µm PMOS width, not the common 1 µm baseline.
 
-## Circuit diagrams
+## Circuit diagrams and technical illustrations
 
-![Conceptual 6T SRAM cell](docs/assets/6t_sram_concept.svg)
+![Conventional 6T SRAM cell](docs/assets/6t_sram_concept.svg)
 
-*Figure 1. Conceptual 6T bitcell; explanatory diagram, not a foundry schematic or layout.*
+*Figure 1. Functional 6T cell relationships: M1–M6, storage nodes Q/QB, bitlines BL/BLB, WL and supply rails. The SPICE netlist remains the terminal-level source of truth.*
 
-![SRAM array/periphery](docs/assets/sram_array_periphery.svg)
+![Cross-coupled inverter latch](docs/assets/cross_coupled_inverters.svg)
 
-*Figure 2. Conceptual SRAM array and peripheral circuitry.*
+*Figure 2. Q feeds inverter B; QB feeds inverter A. The storage outputs are distinct and are not shorted together.*
 
-![Stability test modes](docs/assets/snm_testbench_modes.svg)
+![SRAM array and peripheral architecture](docs/assets/sram_array_periphery.svg)
 
-*Figure 3. Conceptual hold/read/write bias conditions; new testbenches remain unrun.*
+*Figure 3. Macro-level context: array, row decoder, precharge/equalize, column selection, sense amplifier, write drivers and control logic. These peripherals are not implemented in the baseline netlist.*
+
+![Mode-specific SRAM testbench conditions](docs/assets/snm_testbench_modes.svg)
+
+*Figure 4. Hold, read and writeability measurement conditions. Proposed new benches remain NOT YET RUN.*
+
+![Butterfly and maximum-square SNM method](docs/assets/snm_max_square_method.svg)
+
+*Figure 5. Schematic butterfly geometry with both lobes. Curves and squares are illustrative, not measured VTCs or a numerical SNM result.*
 
 ## Experiment map and evidence
 
