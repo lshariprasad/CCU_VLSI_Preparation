@@ -17,9 +17,17 @@ Static RAM stores state using a regenerative bistable circuit while power is app
 
 ## SRAM architecture
 
+![SRAM array and peripheral architecture](../../docs/assets/sram_array_periphery.png)
+
+*Figure 1. Conceptual SRAM macro organization; peripheral blocks are shown for context and are not implemented in the baseline netlist.*
+
 An SRAM macro contains an array of bit cells and peripheral circuitry. A simplified organization includes row decoding and word-line drivers, bit lines and column selection, precharge/equalization devices, write drivers, sense amplifiers and control logic. This repository models a bit cell and simplified external bitline driving; it does not model a complete array or realistic sensing peripheral.
 
 ## Conventional 6T SRAM cell
+
+![Conventional 6T SRAM cell](../../docs/assets/6t_sram_concept.png)
+
+*Figure 2. Functional 6T bit-cell relationships and transistor roles.*
 
 The conventional 6T cell consists of two cross-coupled CMOS inverters and two access NMOS devices. The inverter outputs are storage nodes Q and QB. The access devices connect those nodes to BL and BLB when WL is asserted. In the baseline netlist, M1/M3 are pull-down NMOS, M2/M4 are pull-up PMOS, and M5/M6 are access NMOS. NMOS body terminals are connected to ground and PMOS body terminals to VDD.
 
@@ -34,6 +42,10 @@ For a long-channel ideal MOSFET, operation is commonly divided into cutoff, trio
 A simple channel-length modulation extension multiplies the saturation current by approximately `(1 + λVDS)`. These equations are first-order textbook models. The repository's Level-1 parameters are simulator model inputs and should not be interpreted as calibrated physical parameters for a specific technology.
 
 ## Cross-coupled inverter operation
+
+![Cross-coupled inverter latch](../../docs/assets/cross_coupled_inverters.png)
+
+*Figure 3. Q feeds inverter B; QB feeds inverter A. The outputs are distinct complementary nodes.*
 
 Two inverters connected so each output drives the other input form a bistable latch. The feedback regenerates one of two stable complementary states. In a symmetric cell, Q and QB settle near opposite rails in either stored state. A transition between the stable points occurs through a metastable equilibrium. Mismatch and device strength affect the actual switching behavior, but no statistical mismatch study is included here.
 
@@ -51,6 +63,10 @@ For a differential write, write drivers force complementary values on BL and BLB
 
 ## Static Noise Margin fundamentals
 
+![Butterfly curve and maximum-square method](../../docs/assets/snm_max_square_method.png)
+
+*Figure 4. Schematic geometry only; the curves and squares are not simulation results.*
+
 Static Noise Margin is commonly illustrated by the butterfly formed by two cross-coupled inverter transfer characteristics in a shared coordinate system. The geometric SNM is the side length of the largest square that fits between the two butterfly lobes. The classical method and its circuit stability interpretation are described by Seevinck, List and Lohstroh (1987).
 
 ## Hold Static Noise Margin
@@ -66,6 +82,10 @@ RSNM is evaluated under read-disturb conditions, typically WL high with BL and B
 Writeability is distinct from hold/read stability. Possible metrics include write trip point, write margin and N-curve measures. The chosen metric and sign convention must be stated before simulation. No WSNM or write margin is currently implemented or measured in this repository.
 
 ## LTspice simulation methodology
+
+![HSNM, RSNM and writeability conditions](../../docs/assets/snm_testbench_modes.png)
+
+*Figure 5. Distinct hold/read/writeability conditions; the new proposed benches remain NOT YET RUN.*
 
 The baseline logs identify LTspice 26.0.1 on Windows, nominal temperature 27 °C, and normal solver. Some logs report warnings that the device width/length values are shorter/narrower than recommended for the Level-1 model. Such warnings should be retained in results metadata. A correct workflow captures the netlist, simulator version, log, raw data, numeric export, plots and post-processing script under the same commit.
 
