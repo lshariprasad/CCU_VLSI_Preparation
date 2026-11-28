@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Cross-coupled inverter latch">
+<defs><linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10243A"/><stop offset="1" stop-color="#1F5078"/></linearGradient><marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#2463A6"/></marker><marker id="tealArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#0E8A83"/></marker></defs>
+<style>
+.title{font:700 34px 'DejaVu Sans',Arial,sans-serif;fill:#fff}.subtitle{font:400 18px 'DejaVu Sans',Arial,sans-serif;fill:#D7E5F2}.section{font:700 24px 'DejaVu Sans',Arial,sans-serif;fill:#19324D}.label{font:600 18px 'DejaVu Sans',Arial,sans-serif;fill:#19324D}.body{font:400 18px 'DejaVu Sans',Arial,sans-serif;fill:#304A65}.small{font:400 14px 'DejaVu Sans',Arial,sans-serif;fill:#52677E}.panel{fill:#fff;stroke:#D4DFEA;stroke-width:2}.blue{fill:#EAF2FA;stroke:#2463A6;stroke-width:4}.teal{fill:#E6F4F2;stroke:#0E8A83;stroke-width:4}.wire{fill:none;stroke:#29445F;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.feedbackBlue{fill:none;stroke:#2463A6;stroke-width:4;stroke-dasharray:11 8;stroke-linejoin:round}.feedbackTeal{fill:none;stroke:#0E8A83;stroke-width:4;stroke-dasharray:11 8;stroke-linejoin:round}.footer{font:400 13px 'DejaVu Sans',Arial,sans-serif;fill:#62768B}</style>
+<rect width="1600" height="1000" fill="#F4F7FB"/><rect width="1600" height="116" fill="url(#hdr)"/>
+<text x="58" y="54" class="title">Cross-coupled inverter latch</text><text x="60" y="88" class="subtitle">Positive feedback creates bistability in the conventional 6T SRAM storage core</text>
+<rect x="58" y="150" width="1484" height="760" rx="22" class="panel"/>
+<text x="105" y="212" class="section">Regenerative feedback loop</text>
+<text x="105" y="244" class="small">Each inverter output drives the opposite inverter input; Q and QB remain separate complementary nodes.</text>
+<path d="M300 500 H455" class="wire"/><polygon points="455,370 455,630 700,500" class="blue"/>
+<text x="535" y="490" text-anchor="middle" class="section">INV A</text><text x="535" y="530" text-anchor="middle" class="small">CMOS inverter</text>
+<circle cx="720" cy="500" r="10" fill="#19324D" stroke="#fff" stroke-width="2"/><path d="M700 500 H720" stroke="#2463A6" stroke-width="4"/>
+<text x="720" y="465" text-anchor="middle" class="label" style="fill:#2463A6">Q</text>
+<text x="300" y="465" text-anchor="middle" class="label">INV A input = QB</text>
+<path d="M1300 500 H1145" class="wire"/><polygon points="1145,370 1145,630 900,500" class="teal"/>
+<text x="1065" y="490" text-anchor="middle" class="section">INV B</text><text x="1065" y="530" text-anchor="middle" class="small">CMOS inverter</text>
+<circle cx="880" cy="500" r="10" fill="#19324D" stroke="#fff" stroke-width="2"/><path d="M900 500 H880" stroke="#0E8A83" stroke-width="4"/>
+<text x="880" y="465" text-anchor="middle" class="label" style="fill:#0E8A83">QB</text>
+<text x="1300" y="465" text-anchor="middle" class="label">INV B input = Q</text>
+<path d="M720 500 V315 H1300 V500" class="feedbackBlue" marker-end="url(#blueArrow)"/>
+<path d="M880 500 V705 H300 V500" class="feedbackTeal" marker-end="url(#tealArrow)"/>
+<rect x="520" y="270" width="560" height="64" rx="14" fill="#EAF2FA" stroke="#8EABC9"/>
+<text x="800" y="310" text-anchor="middle" class="label" style="fill:#2463A6">Q feeds the input of inverter B</text>
+<rect x="520" y="680" width="560" height="64" rx="14" fill="#E6F4F2" stroke="#87BDB7"/>
+<text x="800" y="720" text-anchor="middle" class="label" style="fill:#0E8A83">QB feeds the input of inverter A</text>
+<rect x="260" y="785" width="1080" height="85" rx="16" fill="#F0F4F8" stroke="#D4DFEA"/>
+<text x="800" y="820" text-anchor="middle" class="label">Two stable complementary states</text>
+<text x="800" y="848" text-anchor="middle" class="body">State A: Q ≈ VDD, QB ≈ 0 V  ·  State B: Q ≈ 0 V, QB ≈ VDD</text>
+<text x="1542" y="978" text-anchor="end" class="footer">CCU VLSI Preparation · Conceptual engineering illustration · Not a simulated result</text>
+</svg>
