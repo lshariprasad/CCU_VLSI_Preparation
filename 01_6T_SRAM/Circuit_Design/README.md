@@ -1,5 +1,7 @@
 # 6T SRAM circuit diagram
 
-[Conceptual six-transistor SRAM cell SVG](6t_sram_cell.svg) shows the two cross-coupled inverters, M1–M4, access transistors M5/M6, bitlines BL/BLB, word line WL, storage nodes Q/QB and supply rails.
+![Conventional 6T SRAM cell](../../docs/assets/6t_sram_concept.svg)
 
-This is a functional connectivity illustration, not a layout or foundry schematic. The SPICE netlist is the source of truth for terminal-level connectivity and model declarations.
+[Vector SVG](../../docs/assets/6t_sram_concept.svg) · [Vector PDF](../../docs/assets/6t_sram_concept.pdf) · [High-resolution PNG](../../docs/assets/6t_sram_concept.png)
+
+The diagram identifies M1–M6, Q/QB, BL/BLB, WL, VDD and GND. It is a functional block schematic, not a foundry symbol-level drawing; the SPICE netlist remains the source of truth for device terminals and body connections.
