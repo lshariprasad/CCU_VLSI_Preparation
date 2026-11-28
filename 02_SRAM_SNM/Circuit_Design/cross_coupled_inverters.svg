@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+<defs><style>.wire{stroke:#25364a;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.inv{fill:#e8f2fb;stroke:#1769aa;stroke-width:4}.title{font:bold 30px 'DejaVu Sans',sans-serif;fill:#102a43}.label{font:22px 'DejaVu Sans',sans-serif;fill:#172b4d}.small{font:18px 'DejaVu Sans',sans-serif;fill:#40556f}</style></defs>
+<rect x="12" y="12" width="1076" height="536" rx="18" fill="#fff" stroke="#d8e1ea" stroke-width="2"/>
+<text x="550" y="58" class="title" text-anchor="middle">Cross-coupled CMOS inverter latch</text>
+<text x="550" y="92" class="small" text-anchor="middle">Regenerative positive feedback creates two stable complementary storage states</text>
+<polygon class="inv" points="300,205 300,355 460,280"/><circle cx="475" cy="280" r="10" fill="#fff" stroke="#1769aa" stroke-width="4"/>
+<polygon class="inv" points="800,205 800,355 640,280"/><circle cx="625" cy="280" r="10" fill="#fff" stroke="#1769aa" stroke-width="4"/>
+<text x="360" y="290" class="label" text-anchor="middle">INV A</text><text x="740" y="290" class="label" text-anchor="middle">INV B</text>
+<path class="wire" d="M485 280 H980 V155 H250 V280 H290"/>
+<path class="wire" d="M615 280 H120 V425 H850 V280 H810"/>
+<text x="1000" y="270" class="label">Q</text><text x="70" y="270" class="label">QB</text>
+<text x="550" y="475" class="small" text-anchor="middle">Q is inverter A output and inverter B input; QB is inverter B output and inverter A input.</text>
+<text x="550" y="510" class="small" text-anchor="middle">Conceptual logic diagram; transistor sizing and body connections are defined in SPICE netlists.</text>
+</svg>
