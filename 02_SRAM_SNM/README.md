@@ -2,6 +2,16 @@
 
 This folder contains historical LTspice educational exercises and proposed full-cell stability testbenches. Existing binary and text artifacts remain at their original experiment paths. No cell-level HSNM/RSNM/WSNM result is reported until the method and data have been validated.
 
+## Circuit and method illustrations
+
+![Cross-coupled inverter latch](../docs/assets/cross_coupled_inverters.svg)
+
+![Mode-specific HSNM RSNM and writeability conditions](../docs/assets/snm_testbench_modes.svg)
+
+![Butterfly maximum-square method](../docs/assets/snm_max_square_method.svg)
+
+All figures are conceptual explanations, not simulated results. The proposed testbenches remain NOT YET RUN.
+
 ## Experiment map
 
 | Experiment | Actual scope | Evidence status |
