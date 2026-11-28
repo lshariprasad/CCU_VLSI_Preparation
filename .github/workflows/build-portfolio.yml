@@ -48,7 +48,17 @@ jobs:
             test -s "$f"
             pdfinfo "$f" >/dev/null
             pdffonts "$f" > /tmp/fonts.txt
-            awk 'NR>2 && $4 != "yes" { print "Font not embedded: " $0; bad=1 } END { exit bad }' /tmp/fonts.txt
+            echo "Embedded fonts in $f:"
+            cat /tmp/fonts.txt
+            # pdffonts columns: name type encoding emb sub uni object ID
+            if ! awk 'NR > 2 && $4 == "yes" { found=1 } END { exit(found ? 0 : 1) }' /tmp/fonts.txt; then
+              echo "No embedded fonts found in $f"
+              exit 1
+            fi
+            if awk 'NR > 2 && $4 != "yes" { bad=1 } END { exit(bad ? 0 : 1) }' /tmp/fonts.txt; then
+              echo "At least one font is not embedded in $f"
+              exit 1
+            fi
           done
 
       - name: Commit generated PDF and figure assets to portfolio-upgrade
