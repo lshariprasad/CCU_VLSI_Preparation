@@ -1,106 +1,56 @@
-# 6T SRAM Cell — Write, Hold and Read Simulation
+# 6T SRAM Cell — Write, Hold, Precharge and Read Study
 
-![LTspice](https://img.shields.io/badge/Simulator-LTspice-blue)
-![Circuit](https://img.shields.io/badge/Cell-6T%20SRAM-orange)
-![Analysis](https://img.shields.io/badge/Analysis-Transient-success)
-![Model](https://img.shields.io/badge/MOSFET-Generic%20Level--1-lightgrey)
+Historical LTspice transient experiment for a conventional six-transistor SRAM cell. The netlist topology contains two cross-coupled CMOS inverters and two NMOS access devices. Historical LTspice log/raw/PNG artifacts are retained at their original paths.
 
-This experiment contains an LTspice transient model of a conventional **six-transistor (6T) SRAM cell** with external bit-line drive and precharge switches. It is intended to demonstrate the write, hold, precharge and read phases at a conceptual circuit level.
+## Circuit and baseline parameters
 
-> **Model scope:** the netlist uses generic Level-1 MOSFET models and ideal voltage-controlled switches. It is an educational circuit, not a foundry-calibrated SRAM macro or a scaled-node/FinFET implementation.
-
-## Contents
-
-| File | Purpose |
-|---|---|
-| [6T_SRAM_Write_Read_Hold.cir](6T_SRAM_Write_Read_Hold.cir) | LTspice netlist for write, hold, precharge and read sequence |
-| [6T_SRAM_Write_Read_Hold.log](6T_SRAM_Write_Read_Hold.log) | Saved LTspice run log |
-| [6T_SRAM_Write_Read_Hold.raw](6T_SRAM_Write_Read_Hold.raw) | Saved LTspice waveform data |
-| [SRAM_Waveforms.png](SRAM_Waveforms.png) | Waveform screenshot |
-| [Simulation_Observations.txt](Simulation_Observations.txt) | Original experiment observations |
-
-## Circuit architecture
-
-A standard 6T SRAM bit cell contains:
-
-- **M1 and M2:** first CMOS inverter, with output node Q and input QB.
-- **M3 and M4:** second CMOS inverter, with output node QB and input Q.
-- **M5 and M6:** NMOS access devices controlled by word line WL.
-- **BL and BLB:** complementary bit lines connected through the access devices.
-
-The cross-coupled inverters provide regenerative feedback and store complementary values at Q and QB while the access devices are off.
-
-## Netlist parameters
-
-| Parameter | Value in supplied netlist |
+| Parameter | Value in historical deck |
 |---|---:|
-| Supply (VDD) | 1.8 V |
-| NMOS W / L | 2 µm / 0.18 µm |
-| PMOS W / L | 1 µm / 0.18 µm |
-| NMOS model | Level 1, VTO = 0.45 V, KP = 200 µA/V², LAMBDA = 0.02 |
-| PMOS model | Level 1, VTO = −0.45 V, KP = 100 µA/V², LAMBDA = 0.02 |
-| Switch Ron / Roff | 10 Ω / 1 GΩ |
-| Switch threshold / hysteresis | 0.9 V / 0.05 V |
-| Transient stop time | 16 ns |
-| Maximum time step | 5 ps |
-| Bit-line capacitance | 20 fF per bit line |
+| Cell | 6T SRAM |
+| VDD | 1.8 V |
+| NMOS W/L | 2 µm / 0.18 µm |
+| PMOS W/L | 1 µm / 0.18 µm |
+| Model | Generic Level-1 NMOS/PMOS |
+| Temperature | 27 °C in historical log |
+| Switch Ron/Roff | 10 Ω / 1 GΩ |
+| Switch Vt/Vh | 0.9 V / 0.05 V |
+| BL capacitance | 20 fF per bitline |
+| Transient interval | 0–16 ns |
+| Maximum timestep | 5 ps |
+| Simulator | LTspice 26.0.1 (historical log) |
 
-These values describe this educational model only. They are not process-design-kit parameters.
+## Timing encoded in source
 
-## Timing sequence encoded in the netlist
+The PWL sources schedule a write interval (WL/WE high), a hold interval (WL low), precharge control (PRE high), and read interval (WL high, WE low). These are intended operations encoded by the sources, not measured outcomes.
 
-The PWL sources in the supplied netlist schedule these phases:
+## Validation status
 
-| Approx. interval | WL | WE | PRE | Intended operation |
-|---|---:|---:|---:|---|
-| 0–1 ns | LOW | LOW | LOW | Initial condition / isolation |
-| 1–5 ns | HIGH | HIGH | LOW | Write interval |
-| 5–6 ns | LOW | LOW | LOW | Hold interval |
-| 6.1–9 ns | LOW | LOW | HIGH | Bit-line precharge interval |
-| 9.1–13 ns | HIGH | LOW | LOW | Read interval |
-| 13–16 ns | LOW | LOW | LOW | Hold after read |
+The historical transient log reports simulation completion and that the operating point was skipped per the transient/UIC setup. It does not contain numeric node voltages. The original `.raw` is binary LTspice waveform data and has not been independently decoded in this work.
 
-The write drivers are fixed at BLSRC = 0 V and BLBSRC = 1.8 V. The transient sequence therefore attempts to write Q/QB = 0/1 during the write window, subject to the device model and circuit settling.
+| Behavior | Status |
+|---|---|
+| Q/QB write flip | NOT YET VERIFIED |
+| Hold retention | NOT YET VERIFIED |
+| BL/BLB precharge | NOT YET VERIFIED |
+| Read bitline differential | NOT YET VERIFIED |
+| Q/QB/BL/BLB at exact times | NOT YET EXTRACTED |
 
-**Important review point:** verify the actual Q, QB, BL and BLB waveforms before describing the stored polarity or read differential as successful. The precharge source uses an active-high control in this netlist; the switch model and timing should be checked against the plotted voltages. Do not infer a successful read merely from the presence of a waveform image or a completed simulator log.
+Do not infer successful write/read from the PWL schedule, screenshot or completed solver log. A measured-values table must come from an exported numerical waveform with exact time points and column names recorded.
 
-## How to run in LTspice
+## Circuit diagrams
 
-1. Download or clone this repository.
-2. Open `6T_SRAM_Write_Read_Hold.cir` in LTspice.
-3. Run the transient simulation.
-4. Add traces for `V(Q)`, `V(QB)`, `V(BL)`, `V(BLB)`, `V(WL)`, `V(WE)` and `V(PRE)`.
-5. Inspect the write, hold, precharge and read windows separately.
-6. Export the plotted data if you intend to calculate timing or voltage metrics.
+See the Circuit_Design folder for conceptual vector diagrams. They are explanatory assets, not transistor-level layout or foundry schematics.
 
-### Reproduce from a terminal
+## Reproduction
 
-If the LTspice command-line executable is available, run the netlist with the batch option supported by your installed LTspice version. The exact executable path differs by operating system and installation. Keep the generated log and raw data with the experiment.
+Open the historical `6T_SRAM_Write_Read_Hold.cir` in LTspice and run transient analysis. On Windows, adapt this batch command to the actual installation:
 
-## What to record
+```powershell
+& "$env:LOCALAPPDATA\Programs\ADI\LTspice\LTspice.exe" -b .\01_6T_SRAM\6T_SRAM_Write_Read_Hold.cir
+```
 
-For a reproducible result, record:
+Export V(Q), V(QB), V(WL), V(BL), V(BLB), V(WE) and V(PRE) to CSV/TSV and retain the exported data, log and plots with the experiment.
 
-- LTspice version and operating system.
-- Netlist revision / commit.
-- Q and QB values before and after each operation.
-- BL and BLB values immediately before and during read.
-- Word-line and write-enable timing.
-- Whether the transient run converged and any warnings.
-- Any parameter changes made from the committed netlist.
+## Limitations
 
-A read operation is normally evaluated by the bit-line differential and cell-node disturbance, not only by whether the storage nodes appear complementary.
-
-## Limitations and next steps
-
-- Generic Level-1 MOSFET models are not a substitute for a process design kit.
-- The model does not include layout parasitics, mismatch, statistical variation, bit-line coupling or a sense amplifier.
-- A transient write/read demonstration is **not** a Static Noise Margin (SNM) extraction.
-- To study cell stability, use separate hold-mode and read-mode DC transfer-characteristic methods and document the butterfly construction and maximum-square extraction separately.
-
-## Related experiment
-
-See [02_SRAM_SNM](../02_SRAM_SNM/) for inverter VTC, complementary-curve and SRAM stability experiments.
-
----
-*Educational VLSI circuit study — Hari Prasad L S*
+Generic Level-1 models are educational and not a foundry PDK. The circuit does not include mismatch statistics, PVT corner characterization, realistic layout parasitics or a sense amplifier. A transient sequence is not an SNM extraction.
