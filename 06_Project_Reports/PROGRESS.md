@@ -1,36 +1,62 @@
 # Project Progress
 
 **Branch:** portfolio-upgrade  
-**Date:** 28 November 2026
+**Last updated:** 28 November 2026
 
-## Completed on this branch
+## Verified on GitHub branch
 
-- Audited original repository netlists, logs, observations and exported VTC data.
-- Corrected Experiment 2B and 2C scope documentation.
-- Updated root README, 6T SRAM README and observations, and SRAM SNM README.
-- Added validation audit and simulation methodology documentation.
-- Added HSNM paired inverter-half DC sweep scaffolds, RSNM paired read-bias scaffolds and WSNM bitline sweep scaffold.
-- Added CSV/TSV/basic ASCII raw parser, rotated-coordinate SNM geometry method, plotting script and synthetic unit tests.
-- Added experiment/folder READMEs and verified reference list.
-- Added MIT license, .gitignore and CITATION.cff.
+- Original repository audit and evidence-based validation audit.
+- Experiment 2B relabelled as a behavioural illustration, not a transistor-level SRAM butterfly.
+- Experiment 2C relabelled as one inverter plus a behavioural mirror.
+- Experiment 2A, 2B, 2C, 2D and 2E documentation.
+- Hold/read paired inverter-half sweep scaffolds and writeability bitline sweep scaffold. All new simulations are NOT YET RUN.
+- CSV/TSV and basic ASCII real raw parser; rotated-coordinate SNM geometry script; plotting script that draws both candidate lobe squares; analytic geometry and parser tests.
+- Root README, experiment READMEs, circuit diagrams in SVG, reference files, validation scripts, project-report Markdown sources and Windows PowerShell/CMD push helpers.
+- MIT License, .gitignore and CITATION.cff.
+- Text files added/updated on this branch were re-read from GitHub after writing. See commit history for per-file changes.
 
-## NOT YET RUN / NOT YET VERIFIED
+## Local validation completed
 
-- ngspice/LTspice execution of new HSNM, RSNM and WSNM decks.
-- Full-cell HSNM/RSNM extraction and validation against an independent method.
-- WSNM numeric result.
-- Main transient numerical extraction at exact Q/QB/BL/BLB sample times.
-- Sizing and VDD optimization sweeps.
-- End-to-end clean clone reproduction.
+- Repository required-file validation: PASS.
+- Markdown link checker: 15 repository-relative links checked; 0 broken.
+- Unit tests: 3 passed (CSV/TSV parser, ASCII raw continuation parser, analytic rotated geometry fixture).
+- Three PDFs built from committed Markdown source in local workspace; PDFs open and fonts are embedded.
+- Diagrams rendered from authored SVG source as vector PDFs and 300-dpi PNGs.
 
-## Environment and deployment
+These build checks do not run SPICE and do not establish any device/cell stability result.
 
-The sandbox cannot resolve github.com (git ls-remote fails with DNS resolution error). GitHub connector writes to this repository/branch work sequentially when the correct contents API mode is used. Generated binary PDFs and PNG files cannot be transferred through the connector's UTF-8 contents write action; they remain in the local export package for a Windows Git push.
+## NOT YET RUN / NOT YET VALIDATED
 
-## Publish steps
+- ngspice/LTspice execution of the new HSNM, RSNM and WSNM decks.
+- Full-cell HSNM and RSNM extraction using simulated paired transfer data.
+- Numerical WSNM/write trip point.
+- Main 6T transient extraction of Q, QB, BL and BLB at documented time samples.
+- Cell-ratio/pull-up-ratio and supply-voltage sweeps.
+- Independent clean-clone reproduction on Windows.
 
-On Windows PowerShell (not CMD), clone the repository, checkout portfolio-upgrade, extract the export package to a separate folder, set PORTFOLIO_SOURCE to that folder, and execute windows/push_to_github.ps1 from the clone root. The script checks the exact origin remote and branch before pushing. It creates logical commits and pushes only portfolio-upgrade. Re-fetch all files from GitHub after push; open a PR for review. Do not merge until final evidence checks pass.
+## Evidence caveats
 
-## Important caveat
+The historical 0.6442 V quantity remains a mirrored single-inverter VTC estimate only; it is not validated full-cell 6T SRAM HSNM. Original generic Level-1 MOSFET models are educational and not a foundry PDK. Historical solver logs are not proof of the intended functional behavior.
 
-The historical 0.6442 V figure remains a mirrored single-inverter VTC estimate, not validated full-cell 6T SRAM HSNM. Generic Level-1 model scope must be stated in all technical documents.
+## Deployment status
+
+The local execution environment cannot resolve github.com using shell Git; the GitHub connector can read and write text files on this repository/branch. Binary files (PDF and PNG outputs) cannot be uploaded through the connector's UTF-8 contents API and are included in the local export ZIP instead.
+
+The export is an additive overlay, not a complete mirror of the repository: the original historical LTspice netlists, raw data, logs and screenshots are already on the remote branch and must be preserved in the clone. The Windows helper overlays the package without deleting those historical files and pushes only to origin/portfolio-upgrade after checking the exact remote and changed paths.
+
+## Windows publish commands
+
+From PowerShell (or run the CMD wrapper from Command Prompt), after cloning the permitted repository and checking out portfolio-upgrade:
+
+```powershell
+$env:PORTFOLIO_SOURCE = "$HOME\work\portfolio-export"
+.\windows\push_to_github.ps1
+```
+
+From CMD, inside the repository root:
+
+```cmd
+windows\push_to_github.cmd "C:\Users\SRIKR\work\portfolio-export"
+```
+
+After push, re-read every uploaded file from GitHub and open a pull request into main for review. Do not merge until the remaining simulation and evidence validation has passed.
