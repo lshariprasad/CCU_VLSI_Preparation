@@ -1,21 +1,12 @@
-EXPERIMENT 2B
-Complementary Inverter Characteristics
+EXPERIMENT 2B — BEHAVIOURAL COMPLEMENTARY-CURVE ILLUSTRATION
 
-Software: LTspice
-Supply Voltage: 1.8 V
-Analysis: DC Sweep
+STATUS: EDUCATIONAL ILLUSTRATION ONLY.
+This is NOT a transistor-level SRAM butterfly and NOT an SNM measurement.
 
-OBSERVATIONS:
+The netlist uses two behavioural logistic voltage sources:
+- B1 generates a falling inverter-like characteristic.
+- B2 generates a rising complementary characteristic.
 
-1. Generated two complementary voltage characteristics.
-2. Green curve represents the falling characteristic.
-3. Blue curve represents the rising characteristic.
-4. Both curves intersect around 0.75 V.
+These sources are mathematical functions, not a six-transistor SRAM cell. The historical LTspice log and plot establish only that the behavioural illustration was run. They do not demonstrate physical SRAM stability.
 
-RESULT:
-Complementary inverter characteristics were
-successfully simulated using LTspice.
-
-NOTE:
-This is a behavioural demonstration, not an
-actual SRAM butterfly curve or SNM measurement.
+Do not report HSNM, RSNM, WSNM or measured cell SNM from this experiment.
