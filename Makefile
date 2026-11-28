@@ -1,6 +1,9 @@
-.PHONY: all checks links tests reports
+.PHONY: all checks links tests figures reports
 
 all: checks reports
+
+figures:
+	python 06_Project_Reports/sources/make_pdf_figures.py
 
 checks:
 	python scripts/validate_repository.py
@@ -13,5 +16,5 @@ links:
 tests:
 	python -m unittest discover -s 02_SRAM_SNM/Analysis_Scripts -p 'test_*.py' -v
 
-reports:
+reports: figures
 	python 06_Project_Reports/sources/build_reports.py
