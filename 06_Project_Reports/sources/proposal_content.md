@@ -13,6 +13,10 @@ This proposal outlines a reproducible circuit-simulation study of a conventional
 
 ## 1. Background
 
+![Conventional 6T SRAM cell](../../docs/assets/6t_sram_concept.png)
+
+*Figure 1. Functional 6T SRAM bit-cell architecture; conceptual illustration.*
+
 Static RAM bit cells store data through positive feedback. The conventional 6T cell uses two cross-coupled CMOS inverters and two access transistors. Its design involves competing requirements: strong pull-down devices help prevent read disturb; access devices must be strong enough for write access; pull-up devices support data retention but can oppose writing. The Static Noise Margin (SNM) provides a useful measure of the cell's ability to tolerate DC noise under specified bias conditions.
 
 ## 2. Problem statement
@@ -48,6 +52,14 @@ Seevinck, List and Lohstroh introduced a widely cited analytical and simulation 
 The above publications are established literature. They do not validate the applicant's current netlists or imply that the present generic models reproduce any cited technology.
 
 ## 7. Proposed methodology
+
+![Mode-specific stability testbench conditions](../../docs/assets/snm_testbench_modes.png)
+
+*Figure 2. Proposed hold/read/writeability conditions; no simulation result is implied.*
+
+![Butterfly and maximum-square SNM concept](../../docs/assets/snm_max_square_method.png)
+
+*Figure 3. Schematic SNM geometry; not measured VTC data.*
 
 ### 7.1 Topology and baseline verification
 
