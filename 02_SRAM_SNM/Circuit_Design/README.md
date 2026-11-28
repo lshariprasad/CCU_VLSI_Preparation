@@ -1,3 +1,9 @@
 # SRAM circuit and testbench diagrams
 
-Store conceptual vector diagrams for the cross-coupled 6T cell and hold/read/write testbench bias setups. Diagrams are explanatory, not foundry schematics, extracted layout or proof of simulation.
+These vector diagrams are conceptual explanatory assets, not foundry schematics or proof of simulation:
+
+- [Cross-coupled inverter latch](cross_coupled_inverters.svg)
+- [HSNM, RSNM and writeability testbench conditions](hsnm_rsnm_wsnm_testbenches.svg)
+- [SNM operating-mode overview](snm_testbench_modes.svg)
+
+The actual transistor connectivity and model parameters are defined in the SPICE netlists. The hold/read paired-sweep decks and writeability scaffold remain NOT YET RUN.
