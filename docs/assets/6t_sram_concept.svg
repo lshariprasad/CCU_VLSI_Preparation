@@ -1,22 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650">
-<defs><style>.wire{stroke:#243447;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.tx{stroke:#1769aa;stroke-width:4;fill:#eaf4ff}.p{stroke:#b45309;stroke-width:4;fill:#fff7ed}.lbl{font:22px 'DejaVu Sans',sans-serif;fill:#172b4d}.small{font:17px 'DejaVu Sans',sans-serif;fill:#334155}.title{font:bold 30px 'DejaVu Sans',sans-serif;fill:#102a43}.node{fill:#dc2626}</style></defs>
-<rect x="10" y="10" width="1080" height="630" rx="22" fill="#ffffff" stroke="#d8e1ea" stroke-width="2"/>
-<text x="550" y="55" text-anchor="middle" class="title">Conceptual 6T SRAM bit cell (functional connectivity)</text>
-<text x="550" y="90" text-anchor="middle" class="small">Two cross-coupled CMOS inverters + two word-line access NMOS devices</text>
-<path class="wire" d="M360 150 V215 M360 280 V350 M740 150 V215 M740 280 V350 M360 150 H740 M360 350 H740"/>
-<text x="550" y="135" text-anchor="middle" class="lbl">VDD</text><text x="550" y="390" text-anchor="middle" class="lbl">GND</text>
-<rect class="p" x="315" y="215" width="90" height="65" rx="10"/><text class="lbl" x="360" y="255" text-anchor="middle">M2</text><text class="small" x="360" y="295" text-anchor="middle">PMOS</text>
-<rect class="tx" x="315" y="350" width="90" height="65" rx="10"/><text class="lbl" x="360" y="390" text-anchor="middle">M1</text><text class="small" x="360" y="435" text-anchor="middle">NMOS</text>
-<rect class="p" x="695" y="215" width="90" height="65" rx="10"/><text class="lbl" x="740" y="255" text-anchor="middle">M4</text><text class="small" x="740" y="295" text-anchor="middle">PMOS</text>
-<rect class="tx" x="695" y="350" width="90" height="65" rx="10"/><text class="lbl" x="740" y="390" text-anchor="middle">M3</text><text class="small" x="740" y="435" text-anchor="middle">NMOS</text>
-<path class="wire" d="M405 248 H520 V470 H740 V415 M695 382 H580 V500 H360 V415"/>
-<text x="520" y="460" class="small" text-anchor="middle">QB feedback</text><text x="580" y="530" class="small" text-anchor="middle">Q feedback</text>
-<path class="wire" d="M360 280 V310 H220 V570 M740 280 V310 H880 V570"/>
-<rect class="tx" x="175" y="475" width="90" height="65" rx="10"/><text class="lbl" x="220" y="515" text-anchor="middle">M5</text><text class="small" x="220" y="560" text-anchor="middle">Access</text>
-<rect class="tx" x="835" y="475" width="90" height="65" rx="10"/><text class="lbl" x="880" y="515" text-anchor="middle">M6</text><text class="small" x="880" y="560" text-anchor="middle">Access</text>
-<path class="wire" d="M220 455 V170 M880 455 V170"/><text class="lbl" x="220" y="155" text-anchor="middle">BL</text><text class="lbl" x="880" y="155" text-anchor="middle">BLB</text>
-<path class="wire" d="M110 507 H175 M925 507 H990"/><text class="lbl" x="103" y="514" text-anchor="end">WL</text><text class="lbl" x="998" y="514">WL</text>
-<circle class="node" cx="360" cy="310" r="6"/><circle class="node" cx="740" cy="310" r="6"/>
-<text class="lbl" x="430" y="325">Q</text><text class="lbl" x="665" y="325">QB</text>
-<text class="small" x="550" y="605" text-anchor="middle">Conceptual functional diagram; terminal-level schematic and body connections are specified in SPICE netlists.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Conventional 6T SRAM cell">
+<defs>
+ <linearGradient id="header" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10243A"/><stop offset="1" stop-color="#1F5078"/></linearGradient>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#29445F"/></marker>
+ <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#2463A6"/></marker>
+ <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#0E8A83"/></marker>
+</defs>
+<style>
+.title{font:700 34px 'DejaVu Sans',Arial,sans-serif;fill:#10243A;letter-spacing:.2px}
+.subtitle{font:400 18px 'DejaVu Sans',Arial,sans-serif;fill:#52677E}
+.section{font:700 22px 'DejaVu Sans',Arial,sans-serif;fill:#19324D}
+.label{font:600 18px 'DejaVu Sans',Arial,sans-serif;fill:#19324D}
+.body{font:400 17px 'DejaVu Sans',Arial,sans-serif;fill:#304A65}
+.small{font:400 14px 'DejaVu Sans',Arial,sans-serif;fill:#52677E}
+.tiny{font:400 12px 'DejaVu Sans',Arial,sans-serif;fill:#52677E}
+.panel{fill:#FFFFFF;stroke:#D4DFEA;stroke-width:2}
+.panelBlue{fill:#EAF2FA;stroke:#8EABC9;stroke-width:2}
+.panelTeal{fill:#E6F4F2;stroke:#87BDB7;stroke-width:2}
+.wire{fill:none;stroke:#29445F;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wireBlue{fill:none;stroke:#2463A6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wireTeal{fill:none;stroke:#0E8A83;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.node{fill:#19324D;stroke:#FFFFFF;stroke-width:2}
+.deviceP{fill:#FBF1E5;stroke:#C77722;stroke-width:2.5}
+.deviceN{fill:#EAF2FA;stroke:#2463A6;stroke-width:2.5}
+.deviceA{fill:#E6F4F2;stroke:#0E8A83;stroke-width:2.5}
+.footer{font:400 13px 'DejaVu Sans',Arial,sans-serif;fill:#62768B}
+</style>
+<rect width="1600" height="1000" fill="#F4F7FB"/>
+<rect x="0" y="0" width="1600" height="116" fill="url(#header)"/>
+<text x="58" y="54" class="title" style="fill:#FFFFFF">Conventional 6T SRAM cell</text>
+<text x="60" y="88" class="subtitle" style="fill:#D7E5F2">Transistor roles, storage nodes, cross-coupled feedback and word-line access</text>
+<rect x="52" y="150" width="1496" height="780" rx="22" class="panel"/>
+<text x="100" y="205" class="section">Conventional 6T bit cell</text>
+<text x="100" y="235" class="small">Two CMOS inverters hold complementary state; two NMOS access devices connect to differential bit lines.</text>
+<path d="M500 300 H1100" class="wire"/><text x="800" y="282" text-anchor="middle" class="label">VDD</text>
+<path d="M500 790 H1100" class="wire"/><text x="800" y="830" text-anchor="middle" class="label">GND</text>
+<rect x="475" y="345" width="235" height="345" rx="18" class="panelBlue"/>
+<text x="592" y="380" text-anchor="middle" class="label">Inverter A</text>
+<rect x="520" y="405" width="145" height="80" rx="12" class="deviceP"/>
+<text x="592" y="439" text-anchor="middle" class="label">M2 · PMOS</text><text x="592" y="463" text-anchor="middle" class="small">pull-up</text>
+<rect x="520" y="565" width="145" height="80" rx="12" class="deviceN"/>
+<text x="592" y="599" text-anchor="middle" class="label">M1 · NMOS</text><text x="592" y="623" text-anchor="middle" class="small">pull-down</text>
+<path d="M592 300 V405 M592 485 V515 M592 515 V565 M592 645 V790" class="wire"/>
+<circle cx="592" cy="515" r="8" class="node"/>
+<text x="555" y="548" text-anchor="middle" class="label" style="fill:#2463A6">Q</text>
+<text x="492" y="425" class="tiny">Gate = QB</text><text x="492" y="585" class="tiny">Gate = QB</text>
+<rect x="890" y="345" width="235" height="345" rx="18" class="panelBlue"/>
+<text x="1007" y="380" text-anchor="middle" class="label">Inverter B</text>
+<rect x="935" y="405" width="145" height="80" rx="12" class="deviceP"/>
+<text x="1007" y="439" text-anchor="middle" class="label">M4 · PMOS</text><text x="1007" y="463" text-anchor="middle" class="small">pull-up</text>
+<rect x="935" y="565" width="145" height="80" rx="12" class="deviceN"/>
+<text x="1007" y="599" text-anchor="middle" class="label">M3 · NMOS</text><text x="1007" y="623" text-anchor="middle" class="small">pull-down</text>
+<path d="M1007 300 V405 M1007 485 V515 M1007 515 V565 M1007 645 V790" class="wire"/>
+<circle cx="1007" cy="515" r="8" class="node"/>
+<text x="1045" y="548" text-anchor="middle" class="label" style="fill:#0E8A83">QB</text>
+<text x="1085" y="425" class="tiny">Gate = Q</text><text x="1085" y="585" class="tiny">Gate = Q</text>
+<path d="M592 515 H430 V260 H1110 V415" class="wireBlue" stroke-dasharray="10 7" marker-end="url(#arrowBlue)"/>
+<path d="M1007 515 H1150 V715 H485 V655" class="wireTeal" stroke-dasharray="10 7" marker-end="url(#arrowTeal)"/>
+<path d="M1110 415 V585 M1090 425 H1110 M1090 575 H1110" class="wireBlue" stroke-width="2.5"/>
+<path d="M485 415 V585 M485 425 H505 M485 575 H505" class="wireTeal" stroke-width="2.5"/>
+<rect x="720" y="218" width="190" height="36" rx="10" fill="#EAF2FA" stroke="#8EABC9"/><text x="815" y="242" text-anchor="middle" class="small" style="fill:#2463A6">Q → Gate of INV B</text>
+<rect x="710" y="690" width="205" height="42" rx="10" fill="#E6F4F2" stroke="#87BDB7"/><text x="812" y="717" text-anchor="middle" class="small" style="fill:#0E8A83">QB → Gate of INV A</text>
+<path d="M150 515 H285" class="wire"/><text x="150" y="480" class="label">BL</text>
+<rect x="285" y="480" width="130" height="70" rx="12" class="deviceA"/><text x="350" y="509" text-anchor="middle" class="label">M5</text><text x="350" y="533" text-anchor="middle" class="small">access</text>
+<path d="M415 515 H592" class="wire"/><circle cx="415" cy="515" r="6" class="node"/>
+<path d="M1007 515 H1185" class="wire"/><rect x="1185" y="480" width="130" height="70" rx="12" class="deviceA"/><text x="1250" y="509" text-anchor="middle" class="label">M6</text><text x="1250" y="533" text-anchor="middle" class="small">access</text><path d="M1315 515 H1450" class="wire"/><text x="1450" y="480" text-anchor="end" class="label">BLB</text>
+<path d="M350 360 V480 M1250 360 V480 M350 360 H1250" fill="none" stroke="#C77722" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="350" cy="480" r="6" fill="#C77722"/><circle cx="1250" cy="480" r="6" fill="#C77722"/>
+<text x="800" y="348" text-anchor="middle" class="label" style="fill:#A45B14">WL (common access-gate control)</text>
+<rect x="100" y="860" width="1400" height="48" rx="12" fill="#F0F4F8" stroke="#D4DFEA"/>
+<text x="800" y="891" text-anchor="middle" class="small">Functional block schematic: M2/M1 form the Q inverter (input QB); M4/M3 form the QB inverter (input Q); M5/M6 connect Q/QB to BL/BLB.</text>
+<text x="1542" y="978" text-anchor="end" class="footer">CCU VLSI Preparation · Conceptual engineering illustration · Not a simulated result</text>
 </svg>
