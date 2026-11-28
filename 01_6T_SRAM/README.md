@@ -2,6 +2,12 @@
 
 Historical LTspice transient experiment for a conventional six-transistor SRAM cell. The netlist topology contains two cross-coupled CMOS inverters and two NMOS access devices. Historical LTspice log/raw/PNG artifacts are retained at their original paths.
 
+## Circuit diagram
+
+![6T SRAM cell](../docs/assets/6t_sram_concept.svg)
+
+[SVG](../docs/assets/6t_sram_concept.svg) · [PDF](../docs/assets/6t_sram_concept.pdf) · [PNG](../docs/assets/6t_sram_concept.png)
+
 ## Circuit and baseline parameters
 
 | Parameter | Value in historical deck |
