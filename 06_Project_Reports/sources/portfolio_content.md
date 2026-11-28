@@ -7,6 +7,14 @@
 
 ## Portfolio overview
 
+![Conventional 6T SRAM cell](../../docs/assets/6t_sram_concept.png)
+
+*Figure 1. Functional 6T bit-cell architecture.*
+
+![SRAM macro and peripheral architecture](../../docs/assets/sram_array_periphery.png)
+
+*Figure 2. Conceptual SRAM macro context.*
+
 This portfolio documents a developing, evidence-focused study of a conventional 6T SRAM bit cell using LTspice and generic Level-1 MOSFET models. Its strength is the combination of circuit topology, explicit simulator artifacts and a candid validation audit. The existing files are educational baseline work; full-cell HSNM, RSNM and write-margin results are not yet validated.
 
 ## Structure and navigation
@@ -39,6 +47,10 @@ Behavioral logistic sources generate idealized complementary curves. The existin
 The `.cir` contains one CMOS inverter and a behavioral voltage source implementing a mirrored output. It is not a complete six-transistor SRAM cell. The legacy name “Actual SRAM Butterfly Curve” is therefore not accepted as proof of full-cell analysis.
 
 ### Experiment 2D — Hold study
+
+![Butterfly and maximum-square method](../../docs/assets/snm_max_square_method.png)
+
+*Figure 3. Schematic SNM geometry, not measured data.*
 
 The DC sweep deck contains an isolated inverter VTC arrangement, while a separate transient deck contains the complete 6T cell with WL = 0 V and both bitlines at 1.8 V. The LTspice log records operating-point convergence. The full-cell HSNM is not established. The historical 0.6442 V estimate is only a mirrored single-inverter VTC estimate.
 
