@@ -1,39 +1,7 @@
+EXPERIMENT 2C — SINGLE-INVERTER VTC WITH BEHAVIOURAL MIRROR
 
-EXPERIMENT 2C
+The existing deck contains one physical CMOS inverter (one NMOS and one PMOS) and a behavioural source BMIR = 1.8 - V(OUT). It is not a complete 6T SRAM cell and has no cross-coupled storage feedback or access devices.
 
-TITLE:
-Transistor-Level CMOS Inverter Butterfly Curve
-for SRAM Hold-SNM Preparation
+The legacy plot represents a single-inverter VTC and its mathematical mirror. It must not be labelled as a validated SRAM butterfly and must not be used to report HSNM, RSNM or WSNM.
 
-SOFTWARE: LTspice
-
-SUPPLY VOLTAGE: 1.8 V
-
-TRANSISTORS:
-NMOS - Generic Level-1
-PMOS - Generic Level-1
-
-ANALYSIS: DC Sweep
-INPUT RANGE: 0 V to 1.8 V
-STEP SIZE: 1 mV
-
-OBJECTIVE:
-To obtain the transistor-level CMOS inverter
-transfer characteristic and its mirrored curve.
-
-OBSERVATIONS:
-
-1. The inverter output decreases as input increases.
-2. The mirrored characteristic increases as input increases.
-3. Both characteristics intersect near the
-   inverter switching point.
-4. The two curves form a butterfly-shaped plot.
-
-RESULT:
-The transistor-level inverter characteristic and
-its mirrored characteristic were simulated in LTspice.
-
-LIMITATION:
-Generic Level-1 MOSFET models were used.
-This is not an actual 16-nm FinFET simulation
-or a direct measurement of complete 6T SRAM SNM.
+The historical PMOS width is 4 µm, unlike the common 1 µm baseline used in several other exercises. Models are generic Level-1 and are not a foundry PDK.
