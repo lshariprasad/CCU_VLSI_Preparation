@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650">
+<defs><style>.wire{stroke:#243447;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.tx{stroke:#1769aa;stroke-width:4;fill:#eaf4ff}.p{stroke:#b45309;stroke-width:4;fill:#fff7ed}.lbl{font:22px 'DejaVu Sans',sans-serif;fill:#172b4d}.small{font:17px 'DejaVu Sans',sans-serif;fill:#334155}.title{font:bold 30px 'DejaVu Sans',sans-serif;fill:#102a43}.node{fill:#dc2626}</style></defs>
+<rect x="10" y="10" width="1080" height="630" rx="22" fill="#ffffff" stroke="#d8e1ea" stroke-width="2"/>
+<text x="550" y="55" text-anchor="middle" class="title">Conceptual 6T SRAM bit cell (functional connectivity)</text>
+<text x="550" y="90" text-anchor="middle" class="small">Two cross-coupled CMOS inverters + two word-line access NMOS devices</text>
+<path class="wire" d="M360 150 V215 M360 280 V350 M740 150 V215 M740 280 V350 M360 150 H740 M360 350 H740"/>
+<text x="550" y="135" text-anchor="middle" class="lbl">VDD</text><text x="550" y="390" text-anchor="middle" class="lbl">GND</text>
+<rect class="p" x="315" y="215" width="90" height="65" rx="10"/><text class="lbl" x="360" y="255" text-anchor="middle">M2</text><text class="small" x="360" y="295" text-anchor="middle">PMOS</text>
+<rect class="tx" x="315" y="350" width="90" height="65" rx="10"/><text class="lbl" x="360" y="390" text-anchor="middle">M1</text><text class="small" x="360" y="435" text-anchor="middle">NMOS</text>
+<rect class="p" x="695" y="215" width="90" height="65" rx="10"/><text class="lbl" x="740" y="255" text-anchor="middle">M4</text><text class="small" x="740" y="295" text-anchor="middle">PMOS</text>
+<rect class="tx" x="695" y="350" width="90" height="65" rx="10"/><text class="lbl" x="740" y="390" text-anchor="middle">M3</text><text class="small" x="740" y="435" text-anchor="middle">NMOS</text>
+<path class="wire" d="M405 248 H520 V470 H740 V415 M695 382 H580 V500 H360 V415"/>
+<text x="520" y="460" class="small" text-anchor="middle">QB feedback</text><text x="580" y="530" class="small" text-anchor="middle">Q feedback</text>
+<path class="wire" d="M360 280 V310 H220 V570 M740 280 V310 H880 V570"/>
+<rect class="tx" x="175" y="475" width="90" height="65" rx="10"/><text class="lbl" x="220" y="515" text-anchor="middle">M5</text><text class="small" x="220" y="560" text-anchor="middle">Access</text>
+<rect class="tx" x="835" y="475" width="90" height="65" rx="10"/><text class="lbl" x="880" y="515" text-anchor="middle">M6</text><text class="small" x="880" y="560" text-anchor="middle">Access</text>
+<path class="wire" d="M220 455 V170 M880 455 V170"/><text class="lbl" x="220" y="155" text-anchor="middle">BL</text><text class="lbl" x="880" y="155" text-anchor="middle">BLB</text>
+<path class="wire" d="M110 507 H175 M925 507 H990"/><text class="lbl" x="103" y="514" text-anchor="end">WL</text><text class="lbl" x="998" y="514">WL</text>
+<circle class="node" cx="360" cy="310" r="6"/><circle class="node" cx="740" cy="310" r="6"/>
+<text class="lbl" x="430" y="325">Q</text><text class="lbl" x="665" y="325">QB</text>
+<text class="small" x="550" y="605" text-anchor="middle">Conceptual functional diagram; terminal-level schematic and body connections are specified in SPICE netlists.</text>
+</svg>

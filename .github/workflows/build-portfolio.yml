@@ -1,0 +1,80 @@
+name: Build SRAM portfolio PDFs and figures
+
+on:
+  push:
+    branches:
+      - portfolio-upgrade
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout allowed repository and branch
+        uses: actions/checkout@v4
+        with:
+          ref: portfolio-upgrade
+          persist-credentials: true
+
+      - name: Verify repository and branch scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected='https://github.com/lshariprasad/CCU_VLSI_Preparation'
+          actual="$(git remote get-url origin)"
+          actual="${actual%.git}"
+          test "$actual" = "$expected" || { echo "Wrong remote: $actual"; exit 1; }
+          test "$GITHUB_REPOSITORY" = 'lshariprasad/CCU_VLSI_Preparation'
+          test "$GITHUB_REF_NAME" = 'portfolio-upgrade'
+          test "$(git branch --show-current)" = 'portfolio-upgrade'
+
+      - name: Install PDF and SVG build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-xetex texlive-latex-recommended texlive-fonts-recommended poppler-utils libcairo2
+          python -m pip install --upgrade pip
+          python -m pip install numpy matplotlib cairosvg
+
+      - name: Build figures, PDFs and run repository checks
+        run: python scripts/generate_all.py
+
+      - name: Verify generated PDFs open and record font report
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p 06_Project_Reports/verification
+          for f in 06_Project_Reports/18_VLSI_Project_Report.pdf 06_Project_Reports/21_GitHub_Portfolio.pdf 06_Project_Reports/22_VLSI_Research_Proposal.pdf; do
+            test -s "$f"
+            pdfinfo "$f" > "06_Project_Reports/verification/$(basename "$f").pdfinfo.txt"
+            pdffonts "$f" > "06_Project_Reports/verification/$(basename "$f").pdffonts.txt"
+            echo "PDF opened: $f"
+            cat "06_Project_Reports/verification/$(basename "$f").pdffonts.txt"
+          done
+
+      - name: Commit generated PDF and figure assets to portfolio-upgrade
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected='https://github.com/lshariprasad/CCU_VLSI_Preparation'
+          actual="$(git remote get-url origin)"
+          actual="${actual%.git}"
+          test "$actual" = "$expected"
+          test "$GITHUB_REPOSITORY" = 'lshariprasad/CCU_VLSI_Preparation'
+          test "$GITHUB_REF_NAME" = 'portfolio-upgrade'
+          git add docs/assets/*.png docs/assets/*.pdf 06_Project_Reports/*.pdf 06_Project_Reports/LINK_CHECK_REPORT.md 06_Project_Reports/verification/
+          git diff --cached --quiet && { echo "No generated artifact changes"; exit 0; }
+          paths="$(git diff --cached --name-only)"
+          while IFS= read -r path; do
+            case "$path" in
+              docs/assets/*.png|docs/assets/*.pdf|06_Project_Reports/*.pdf|06_Project_Reports/LINK_CHECK_REPORT.md) ;;
+              *) echo "Unexpected changed path: $path"; exit 1 ;;
+            esac
+          done <<< "$paths"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build(reports): commit generated PDFs and vector figures"
+          test "$(git remote get-url origin)" = "$expected"
+          test "$GITHUB_REF_NAME" = 'portfolio-upgrade'
+          git push origin HEAD:refs/heads/portfolio-upgrade

@@ -1,0 +1,21 @@
+* 6T SRAM READ butterfly - physical inverter halves, feedback opened.
+* STATUS: NOT YET RUN. Read bias: WL=VDD, BL=BLB=VDD.
+.param VDDVAL=1.8
+VDD vdd 0 {VDDVAL}
+VWL wl 0 {VDDVAL}
+VBL bl 0 {VDDVAL}
+VBLB blb 0 {VDDVAL}
+VQIN qin 0 0
+VQBIN qbin 0 0
+M1 qb qin 0 0 NM W=2u L=0.18u
+M2 qb qin vdd vdd PM W=1u L=0.18u
+M3 q qbin 0 0 NM W=2u L=0.18u
+M4 q qbin vdd vdd PM W=1u L=0.18u
+M5 q wl bl 0 NM W=2u L=0.18u
+M6 qb wl blb 0 NM W=2u L=0.18u
+.model NM NMOS (LEVEL=1 VTO=0.45 KP=200u LAMBDA=0.02)
+.model PM PMOS (LEVEL=1 VTO=-0.45 KP=100u LAMBDA=0.02)
+.temp 27
+.dc VQIN 0 {VDDVAL} 1m
+.save V(qin) V(qb) V(qbin) V(q) V(wl) V(bl) V(blb)
+.end

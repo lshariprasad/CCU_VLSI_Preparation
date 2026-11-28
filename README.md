@@ -1,294 +1,137 @@
-# Experiment 2D – 6T SRAM Hold-Mode Simulation and Preliminary VTC-Based SNM Estimate Using LTspice
+# 6T SRAM Design and Stability Analysis — LTspice / CMOS
 
-![LTspice](https://img.shields.io/badge/Simulation-LTspice-blue)
-![VLSI](https://img.shields.io/badge/Domain-VLSI-green)
-![Circuit](https://img.shields.io/badge/Circuit-6T%20SRAM-orange)
-![Analysis](https://img.shields.io/badge/Analysis-Hold%20Mode-purple)
+[![Simulator](https://img.shields.io/badge/simulator-LTspice-blue)](https://www.analog.com/ltspice) [![Model](https://img.shields.io/badge/MOSFET-generic%20Level--1-lightgrey)](#limitations) [![New SNM results](https://img.shields.io/badge/new%20SNM%20results-NOT%20YET%20RUN-orange)](#results-status)
 
-## 1. Project Overview
+Educational VLSI portfolio examining a conventional six-transistor SRAM cell, CMOS inverter transfer characteristics and static stability methodology. Existing historical LTspice experiments are retained; new benches and analysis scripts are added with unambiguous evidence status.
 
-This experiment documents a 6T SRAM hold-mode simulation and an educational estimate derived from a mirrored single-inverter voltage-transfer characteristic (VTC).
+> **Integrity note:** the historical **0.6442 V** quantity is a mirrored single-inverter VTC estimate only. It is **not** validated full-cell 6T SRAM HSNM. No full-cell HSNM, RSNM or WSNM result is claimed.
 
-The repository contains a complete 6T SRAM hold-transient netlist. Separately, the value previously recorded as 0.6442 V comes from mirroring one inverter VTC under an identical-inverter assumption. **It is not a validated cell-level 6T SRAM Hold Static Noise Margin (HSNM) result.**
+## Objectives
 
-All simulations use generic educational Level-1 MOSFET models. They are not foundry-calibrated models and do not represent a 16-nm FinFET process.
+1. Understand the transistor-level operation of a conventional 6T SRAM bitcell.
+2. Study inverter VTCs and butterfly construction.
+3. Develop correctly biased full-cell hold/read/write testbenches.
+4. Build reproducible data parsing, analysis and plotting tools.
+5. Separate existing simulation evidence, theoretical estimates and proposed work.
 
-The experiment currently includes:
+## Technical background
 
-- CMOS inverter DC VTC extraction.
-- A complete 6T SRAM hold-mode transient netlist.
-- A mirrored single-inverter VTC approximation for learning the butterfly-curve concept.
-- A clearly labelled preliminary estimate, with full-cell HSNM extraction still requiring validation.
+A conventional 6T SRAM bitcell contains two cross-coupled CMOS inverters and two NMOS access devices. The inverters store complementary values at Q and QB; the access devices connect them to BL and BLB when WL is asserted. Static Noise Margin (SNM) is geometrically represented by the side length of the largest square embedded in each valid lobe of the butterfly. Both lobes are evaluated and the smaller margin is reported.
 
-## 2. Objectives
+## Tools and baseline parameters
 
-1. Understand the working principle of a 6T SRAM cell.
-2. Design and simulate a CMOS inverter using LTspice.
-3. Obtain the inverter Voltage Transfer Characteristic (VTC).
-4. Implement a complete 6T SRAM hold-mode circuit.
-5. Set up transient analysis for the stored state during hold operation.
-6. Explore how a mirrored inverter VTC forms an educational butterfly-like approximation.
-7. Distinguish a VTC-based estimate from a validated full-cell HSNM extraction.
-8. Identify the additional methodology and evidence needed for cell-level stability results.
-
----
-
-## 3. Software and Tools
-
-| Tool | Purpose |
+| Parameter | Baseline evidence |
 |---|---|
-| LTspice 26.0.1 | Circuit simulation |
-| Windows | Simulation environment |
-| CSV / Text data | Numerical result storage |
-| Python | Butterfly curve generation and numerical analysis |
+| Simulator | LTspice 26.0.1 (historical logs) |
+| Temperature | 27 °C (historical logs) |
+| Supply | 1.8 V in the main cell and several VTC exercises |
+| NMOS W/L | 2 µm / 0.18 µm in common cell experiments |
+| PMOS W/L | 1 µm / 0.18 µm in common cell experiments |
+| NMOS model | Generic Level-1, VTO = 0.45 V, KP = 200 µA/V², LAMBDA = 0.02 |
+| PMOS model | Generic Level-1, VTO = −0.45 V, KP = 100 µA/V², LAMBDA = 0.02 |
+| New SPICE simulations in this environment | NOT YET RUN: no ngspice/LTspice executable available |
 
----
+Check individual netlists: historical Experiment 2C uses a 4 µm PMOS width, not the common 1 µm baseline.
 
-## 4. 6T SRAM Cell Architecture
+## Circuit diagrams
 
-A conventional 6T SRAM cell consists of:
+![Conceptual 6T SRAM cell](docs/assets/6t_sram_concept.svg)
 
-- Two cross-coupled CMOS inverters.
-- Two NMOS access transistors.
-- Two complementary bitlines (BL and BLB).
-- One word line (WL).
+*Figure 1. Conceptual 6T bitcell; explanatory diagram, not a foundry schematic or layout.*
 
-### Transistor Configuration
+![SRAM array/periphery](docs/assets/sram_array_periphery.svg)
 
-| Transistor | Type | Function |
+*Figure 2. Conceptual SRAM array and peripheral circuitry.*
+
+![Stability test modes](docs/assets/snm_testbench_modes.svg)
+
+*Figure 3. Conceptual hold/read/write bias conditions; new testbenches remain unrun.*
+
+## Experiment map and evidence
+
+| Experiment | Scope | Status |
 |---|---|---|
-| M1 | NMOS | Pull-down transistor |
-| M2 | PMOS | Pull-up transistor |
-| M3 | NMOS | Pull-down transistor |
-| M4 | PMOS | Pull-up transistor |
-| M5 | NMOS | Access transistor |
-| M6 | NMOS | Access transistor |
+| [01 — 6T transient](01_6T_SRAM/README.md) | Write/hold/precharge/read timing | Historical netlist/log/raw/PNG exist; node behavior not independently verified |
+| [2A — inverter VTC](02_SRAM_SNM/Experiment%202A%20DC%20Analysis%20of%20CMOS%20Inverter%20Voltage%20Transfer%20Characteristics%20%28VTC%29%20Using%20LTspice/README.md) | One inverter DC sweep | Historical artifacts exist |
+| [2B — behavioural curves](02_SRAM_SNM/Experiment%202B%20%E2%80%94%20SRAM%20Butterfly%20Curve%20Generation/README.md) | Logistic behavioral sources | Illustration only, not transistor-level butterfly |
+| [2C — inverter mirror](02_SRAM_SNM/Experiment%202C%20-%20Actual%20SRAM%20Butterfly%20Curve/README.md) | One inverter plus behavioral mirror | Not a complete SRAM butterfly |
+| [2D — hold](02_SRAM_SNM/Experiment%202D%20Hold%20Static%20Noise%20Margin%20%28SNM%29%20Analysis%20of%20a%206T%20SRAM%20Cell%20Using%20LTspice/README.md) | Decoupled inverter VTC and separate 6T hold transient | No validated full-cell HSNM |
+| [2E — read](02_SRAM_SNM/Experiment%202E%20%E2%80%94%20Read%20Static%20Noise%20Margin%20%28RSNM%29%20Analysis%20of%20a%206T%20SRAM%20Cell%20Using%20LTspice/README.md) | Historical forced-Q sweep | Not accepted as validated RSNM |
+| [HSNM](02_SRAM_SNM/HSNM/README.md) | Paired full-cell inverter-half sweeps | NOT YET RUN |
+| [RSNM](02_SRAM_SNM/RSNM/README.md) | Paired read-bias inverter-half sweeps | NOT YET RUN |
+| [WSNM](02_SRAM_SNM/WSNM/README.md) | Bitline writeability sweep | NOT YET RUN |
 
-The two cross-coupled inverters store complementary logic values at nodes Q and QB.
+## Results status
 
-The access transistors connect the storage nodes to the bitlines when the word line is enabled.
+| Result | Status | Evidence |
+|---|---|---|
+| CMOS inverter VTC | Historical LTspice result | Experiment 2A netlist/log/raw/PNG |
+| Decoupled inverter VTC | Historical result; 1,801 exported points | Experiment 2D `04_Hold_SNM_VTC.txt` |
+| 0.6442 V | Mirrored single-inverter VTC estimate only | Historical 2D observations |
+| Full-cell HSNM | NOT YET RUN / NOT VALIDATED | Proposed decks under `02_SRAM_SNM/HSNM/` |
+| Full-cell RSNM | NOT YET RUN / NOT VALIDATED | Proposed decks under `02_SRAM_SNM/RSNM/` |
+| WSNM | NOT YET RUN | Proposed deck under `02_SRAM_SNM/WSNM/` |
+| Main transient Q/QB/BL/BLB measured table | NOT YET EXTRACTED | Historical binary raw must be decoded/exported |
+| Sizing / VDD optimization | NOT YET RUN | `03_SRAM_Optimization/` |
 
----
+## Reproduction
 
-## 5. Simulation Parameters
+Install Python dependencies and execute local checks:
 
-| Parameter | Value |
-|---|---|
-| SRAM Architecture | 6T SRAM |
-| Supply Voltage (VDD) | 1.8 V |
-| NMOS Width | 2 µm |
-| NMOS Length | 0.18 µm |
-| PMOS Width | 1 µm |
-| PMOS Length | 0.18 µm |
-| NMOS Threshold Voltage | 0.45 V |
-| PMOS Threshold Voltage | -0.45 V |
-| NMOS Model | Generic Level-1 |
-| PMOS Model | Generic Level-1 |
-| Operating Mode | Hold Mode |
-
-### MOSFET Model Parameters
-
-```spice
-.model NM NMOS (LEVEL=1 VTO=0.45 KP=200u LAMBDA=0.02)
-
-.model PM PMOS (LEVEL=1 VTO=-0.45 KP=100u LAMBDA=0.02)
+```bash
+python -m pip install -r 02_SRAM_SNM/Analysis_Scripts/requirements.txt
+bash 02_SRAM_SNM/Analysis_Scripts/run_all.sh
 ```
 
-These are generic educational MOSFET models and are not foundry-calibrated process models.
+The parser accepts CSV/TSV and basic ASCII real raw data. Binary LTspice raw should first be exported from the simulator.
 
----
+ngspice batch command, when installed:
 
-# 6. Experiment 2D - Part 1: Inverter VTC Analysis
-
-The first part of the experiment extracts the Voltage Transfer Characteristic of a CMOS inverter.
-
-### Simulation Conditions
-
-| Parameter | Value |
-|---|---|
-| Input Sweep | 0 V to 1.8 V |
-| Step Size | 1 mV |
-| Word Line | 0 V |
-| Bitline (BL) | 1.8 V |
-| Complementary Bitline (BLB) | 1.8 V |
-| Analysis | DC Sweep |
-
-The input voltage is swept from 0 V to 1.8 V, and the corresponding inverter output voltage is observed.
-
-The access transistors remain OFF because the word line is maintained at 0 V.
-
-### Netlist
-
-File: `04_Hold_SNM_VTC.cir`
-
-The LTspice netlist is included in this repository.
-
-### Observations
-
-1. The inverter output remains HIGH for a LOW input voltage.
-2. As the input voltage increases, the output voltage decreases.
-3. A sharp transition occurs near the inverter switching region.
-4. A mirrored copy of the inverter VTC can illustrate the butterfly-curve concept, but it is only an approximation and is not a full-cell 6T SRAM extraction.
-
-### VTC Result
-
-![Inverter VTC](02_SRAM_SNM/Experiment%202D%20Hold%20Static%20Noise%20Margin%20(SNM)%20Analysis%20of%20a%206T%20SRAM%20Cell%20Using%20LTspice/04_Hold_SNM_Butterfly.png)
-
-*Repository note: the tracked image retains the legacy filename `04_Hold_SNM_Butterfly.png`, but this experiment section identifies it as the inverter VTC. The filename does not mean it is the final butterfly plot.*
-
----
-
-# 7. Experiment 2D - Part 2: Complete 6T SRAM Hold-Mode Transient Setup
-
-The file `05_6T_SRAM_Hold_Verification.cir` contains two cross-coupled CMOS inverters and two NMOS access transistors, forming a complete 6T SRAM cell.
-
-### Hold Mode Conditions
-
-| Signal | Voltage |
-|---|---:|
-| VDD | 1.8 V |
-| WL | 0 V |
-| BL | 1.8 V |
-| BLB | 1.8 V |
-| Initial Q | 1.8 V |
-| Initial QB | 0 V |
-
-When WL is LOW, both access transistors are intended to be OFF.
-
-### Initial Conditions
-
-```spice
-.ic V(Q)=1.8 V(QB)=0
+```bash
+ngspice -b -o run.log -r run.raw path/to/circuit.cir
 ```
 
-### Transient Analysis
+LTspice batch command on Windows (adapt executable location):
 
-```spice
-.tran 0 20n 0 10p
+```powershell
+& "$env:LOCALAPPDATA\Programs\ADI\LTspice\LTspice.exe" -b .\path\to\circuit.cir
 ```
 
-### Simulation Artifact
+## Limitations
 
-![6T SRAM Hold Verification](02_SRAM_SNM/Experiment%202D%20Hold%20Static%20Noise%20Margin%20(SNM)%20Analysis%20of%20a%206T%20SRAM%20Cell%20Using%20LTspice/05_6T_SRAM_Hold_Verification.png)
+- Generic Level-1 MOSFET models are educational, not a foundry PDK.
+- They do not provide predictive modern short-channel behavior, accurate leakage, statistical mismatch/variability, PVT corners, or layout/interconnect parasitics.
+- No silicon measurement, extracted layout, full SRAM macro or sense-amplifier validation is claimed.
+- Solver convergence logs do not prove correct functional behavior.
+- The 0.6442 V quantity is not validated full-cell HSNM.
+- New full-cell HSNM, RSNM, WSNM and sizing-sweep results remain NOT YET RUN.
 
-The netlist and simulation artifacts are committed. The LTspice log records successful operating-point convergence. Inspect the transient waveform and rerun the netlist locally before quoting exact node voltages or treating the plot as an independently validated result.
+## Future work
 
-# 8. Mirrored-Inverter VTC Construction (Educational Approximation)
+1. Execute and validate full-cell hold/read/write testbenches.
+2. Export paired transfer curves and independently review the rotated SNM extraction.
+3. Export the main transient raw data to produce measured Q/QB/BL/BLB values.
+4. Run controlled transistor-sizing and VDD sweeps only after testbench validation.
+5. Use predictive compact models/PDKs only when legitimately available.
 
-For two identical cross-coupled inverters, the second inverter characteristic can be approximated by reflecting the first inverter VTC across the diagonal:
+## References
 
-\[
-Y=X
-\]
+- E. Seevinck, F. J. List and J. Lohstroh, “Static-noise margin analysis of MOS SRAM cells,” *IEEE Journal of Solid-State Circuits*, 1987. DOI: [10.1109/JSSC.1987.1052809](https://doi.org/10.1109/JSSC.1987.1052809).
+- Additional sources: [verified references](05_References/references.md) and [BibTeX](05_References/references.bib).
 
-### First Inverter Characteristic
+## Repository structure
 
-\[
-X=V(QIN)
-\]
-
-\[
-Y=V(QB)
-\]
-
-### Mirrored Characteristic
-
-\[
-X=V(QB)
-\]
-
-\[
-Y=V(QIN)
-\]
-
-**Artifact status:** The existing `04_Hold_SNM_Butterfly.png` is referenced above as the inverter VTC. A separate full-cell 6T SRAM hold butterfly plot is not documented as an exported artifact in this experiment folder.
-
-**Important limitation:** Mirroring one inverter VTC assumes identical inverter transfer characteristics. It does not replace extracting both sides of the butterfly curve from the complete 6T cell under the correct hold conditions. Any value calculated from this approximation must be labelled an estimate, not a validated 6T SRAM HSNM.
-
-# 9. Preliminary Mirrored-VTC Estimate (Not Validated 6T SRAM HSNM)
-
-The following value is retained as a preliminary educational estimate from the extracted single-inverter VTC and its mirrored characteristic. It must not be reported as a validated cell-level 6T SRAM HSNM.
-
-| Parameter | Value |
-|---|---:|
-| Supply Voltage | 1.8 V |
-| VTC Data Points | 1801 |
-| Input Sweep Step | 1 mV |
-| Mirrored-inverter VTC estimate | 0.6442 V |
-
-### Method and assumptions
-
-- The source VTC is extracted using a DC sweep.
-- The second characteristic is generated by exchanging the X and Y coordinates of the same VTC.
-- This assumes identical cross-coupled inverter characteristics.
-- The estimate is based on generic Level-1 educational MOSFET models.
-
-**Status:** The full-cell 6T SRAM HSNM has not been validated by a butterfly curve extracted from the complete cell. Do not describe 0.6442 V as a measured, foundry-calibrated, or validated SRAM HSNM result.
-
-# 10. Observations
-
-1. A conventional 6T SRAM cell contains six MOSFETs.
-2. Two cross-coupled CMOS inverters provide bistable data storage.
-3. Both access transistors are intended to remain OFF when WL is 0 V.
-4. The complete 6T hold-mode transient netlist is present in the repository.
-5. The inverter VTC is extracted separately using a DC sweep.
-6. A mirrored single-inverter VTC can illustrate the butterfly-curve concept.
-7. The mirrored-VTC estimate depends on the identical-inverter assumption.
-8. A full-cell butterfly extraction and validated largest-square result are still required before reporting cell-level HSNM.
-
-# 11. Project Results and Validation Status
-
-The repository contains a complete 6T SRAM hold-mode netlist and a 20 ns transient-analysis setup. Its LTspice log records successful operating-point convergence. The transient waveform should be inspected locally before reporting exact storage-node values.
-
-The separately extracted inverter VTC contains 1801 sweep points at a 1 mV step. A value of 0.6442 V was previously recorded from a mirrored-single-inverter VTC calculation.
-
-**That 0.6442 V value is a preliminary VTC-based estimate, not a validated 6T SRAM HSNM result.** Full-cell HSNM remains to be extracted and checked using the complete SRAM cell's hold-mode butterfly characteristics and a documented largest-square procedure.
-
-# 12. Limitations
-
-- The simulation uses generic Level-1 NMOS and PMOS models.
-- The MOSFET models are not calibrated to a specific semiconductor fabrication process.
-- The simulation does not represent an actual 16-nm FinFET technology.
-- The 0.6442 V value comes from a mirrored single-inverter VTC approximation.
-- A full-cell 6T SRAM hold butterfly curve and validated HSNM extraction are not yet documented.
-- The available files do not establish silicon measurement data or foundry-calibrated results.
-
-# 13. Repository Structure
-
-The Experiment 2D files are stored in:
-
-`02_SRAM_SNM/Experiment 2D Hold Static Noise Margin (SNM) Analysis of a 6T SRAM Cell Using LTspice/`
-
-Key files in that directory:
-
-- `04_Hold_SNM_VTC.cir` - decoupled inverter VTC extraction setup.
-- `04_Hold_SNM_VTC.log` and `04_Hold_SNM_VTC.raw` - associated LTspice simulation artifacts.
-- `04_Hold_SNM_Butterfly.png` - the image referenced above as the inverter VTC.
-- `04_Hold_SNM_Observations.txt` - scope and limitations of the preliminary estimate.
-- `05_6T_SRAM_Hold_Verification.cir` - complete 6T hold-mode transient netlist.
-- `05_6T_SRAM_Hold_Verification.log`, `.raw` and `.op.raw` - associated LTspice artifacts.
-- `05_6T_SRAM_Hold_Verification.png` and `05_6T_SRAM_Hold_New_Verification.png` - exported plots.
-
-# 14. Future Work
-
-### Experiment 2E - Read Static Noise Margin (RSNM)
-
-The repository contains an initial read-mode netlist and a results template. The numerical RSNM field is blank, and the extraction methodology has not been independently validated. Treat this experiment as in progress; do not report an RSNM value yet.
-
-### Planned experiments
-
-- Experiment 2F: Write Static Noise Margin (WSNM) Analysis.
-- Experiment 2G: SRAM Read and Write Operation Verification.
-- Experiment 2H: Transistor Sizing and SNM Comparison.
-
-## Conclusion
-
-This experiment provides an educational introduction to CMOS inverter VTC extraction and 6T SRAM hold-mode simulation using LTspice.
-
-A mirrored-single-inverter VTC estimate is retained with explicit assumptions, but it is not presented as a validated full-cell HSNM result. Full-cell hold-SNM extraction and the read/write stability studies remain work to be completed and verified.
-
----
-
-**Project Area:** VLSI Design | CMOS Circuits | SRAM Design | LTspice Simulation
-
-**Experiment:** 2D - 6T SRAM Hold-Mode Simulation and Preliminary VTC-Based Estimate
+```text
+01_6T_SRAM/              Main 6T transient study and circuit diagrams
+02_SRAM_SNM/             VTC, butterfly, HSNM, RSNM and WSNM
+  Analysis_Scripts/      Export parser, rotated SNM, plotting, tests
+  HSNM/                  Hold-mode full-cell bench scaffolds
+  RSNM/                  Read-mode full-cell bench scaffolds
+  WSNM/                  Bitline writeability scaffold
+03_SRAM_Optimization/   Planned sizing and VDD sweeps
+04_Research_Documentation/ Validation audit and methodology
+05_References/           Verified DOI/official reference register
+06_Project_Reports/      Three PDFs and source documents
+scripts/                 Repository and link validation
+windows/                 Windows PowerShell and Git Bash helpers
+```
