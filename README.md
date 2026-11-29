@@ -1,5 +1,3 @@
-![6T SRAM Stability Analysis banner](docs/assets/portfolio_banner.svg)
-
 # 6T SRAM Stability Analysis
 
 LTspice - CMOS - Static Noise Margin
