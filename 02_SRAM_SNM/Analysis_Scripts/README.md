@@ -1,37 +1,50 @@
-# SRAM SNM Analysis Scripts
+# SRAM VTC and SNM analysis scripts
 
-These utilities process exported CSV/TSV or basic ASCII real raw data, calculate left/right lobe margins after a 45-degree coordinate rotation, and plot VTC curves with both candidate SNM squares. They do not validate the input testbench topology or bias. Only use them with reviewed full-cell curves in common coordinates.
+## Purpose
 
-## Installation
+Python utilities for exported table parsing and rotated-coordinate SNM geometry. They do not run SPICE or validate circuit bias.
+
+## Contents
+
+| File | What it is | Evidence status |
+|---|---|---|
+| [extract_vtc.py](extract_vtc.py) | CSV/TSV and basic ASCII real-raw parser | SCRIPT |
+| [snm_max_square.py](snm_max_square.py) | Rotated-coordinate lobe calculation | SCRIPT; synthetic data test only |
+| [plot_butterfly.py](plot_butterfly.py) | Plotting helper for user-supplied curves | SCRIPT |
+| [test_extract_vtc.py](test_extract_vtc.py) | Parser tests | SCRIPTED CHECK |
+| [test_snm_max_square.py](test_snm_max_square.py) | Rotated-curve tests | SCRIPTED CHECK |
+| [requirements.txt](requirements.txt) | Runtime Python dependencies | SOFTWARE INPUT |
+| [run_all.sh](run_all.sh) / [run_all.ps1](run_all.ps1) | Platform test runners | SCRIPT |
+
+## Input-format specification
+
+- CSV or TSV, one header row followed by numeric rows.
+- Header labels are case-sensitive and retained as column names.
+- Existing parser ignores blank lines and lines beginning with `#` or `;`.
+- Basic ASCII real raw is supported; binary LTspice raw is not. Export binary raw to CSV/TSV in LTspice before parsing.
+- Retain native sample values, column names, units and sweep/time values. Do not smooth or resample measurements.
+
+Example from repository root:
 
 ```bash
-python -m pip install -r requirements.txt
-```
-
-## Export and parse
-
-Binary LTspice raw data should first be exported to CSV/TSV using the simulator. Basic ASCII real raw data (including SPICE continuation lines) are supported by the parser.
-
-```bash
-python extract_vtc.py exported_data.txt --output normalized.csv
+python 02_SRAM_SNM/Analysis_Scripts/extract_vtc.py "02_SRAM_SNM/Experiment 2D Hold Static Noise Margin (SNM) Analysis of a 6T SRAM Cell Using LTspice/04_Hold_SNM_VTC.txt" --output /tmp/vtc.csv --columns VSW "V(qb)" "V(qin)"
 ```
 
 ## SNM method
 
-Rotate coordinates using u=(x-y)/sqrt(2) and v=(x+y)/sqrt(2). The transformed vertical gap is the diagonal of a square; side length = abs(delta_v)/sqrt(2). Evaluate u<0 and u>0 lobes separately, then use the smaller maximum. Check sampling convergence and independently validate curve mapping. The algorithm returns a geometry estimate only.
+The numerical routine transforms each curve using u=(x−y)/√2 and v=(x+y)/√2. It calculates a transformed vertical gap for each half-plane and returns the smaller lobe value. The result is geometry-only. Input curves must first be independently validated and placed in common coordinates.
 
-## Plot
-
-```bash
-python plot_butterfly.py butterfly.csv --x1 Q --y1 QB --x2 QB2 --y2 Q2 --output ../../Butterfly_Curves/hold
-```
-
-Produces PNG at 300 dpi, vector PDF and JSON summary. The plot includes left/right candidate squares when both lobes exist. The data source must already be mapped into common coordinates. The output does not establish physical HSNM/RSNM unless the topology and mode bias have been validated independently.
-
-## Tests
+## Tests and reproduction
 
 ```bash
-python -m unittest discover -s . -p 'test_*.py' -v
+python -m unittest discover -s 02_SRAM_SNM/Analysis_Scripts -p "test_*.py" -v
+python -m pytest 02_SRAM_SNM/Analysis_Scripts -q
 ```
 
-Tests include CSV/TSV import, basic ASCII raw continuation-line import and an analytically defined rotated-parabola geometry case. They are not transistor simulation results.
+These commands do not invoke a SPICE simulator.
+
+## Evidence status legend
+
+See [Glossary](../../docs/GLOSSARY.md#evidence-status-legend).
+
+[Back to root](../../README.md) · [Previous: SNM overview](../README.md) · [Next: HSNM decks](../HSNM/README.md)
