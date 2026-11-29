@@ -101,8 +101,8 @@ This definition follows E. Seevinck, F. J. List and J. Lohstroh, “Static-noise
 | Entry | Scope | Evidence status |
 |---|---|---|
 | [01 — 6T transient](01_6T_SRAM/README.md) | Write, hold, precharge and read stimulus | Historical netlist/log/raw/PNG; node behaviour NOT YET VERIFIED |
-| [2A — inverter VTC](02_SRAM_SNM/Experiment%202A%20DC%20Analysis%20of%20CMOS%20Inverter%20Voltage%20Transfer%20Characteristics%20%28VTC%29%20Using%20LTspice/README.md) | One CMOS inverter DC sweep | Historical artefacts |
-| [2B — behavioural curves](02_SRAM_SNM/Experiment%202B%20%E2%80%94%20SRAM%20Butterfly%20Curve%20Generation/README.md) | Behavioural complementary curves | Illustration only |
+| [2A — inverter VTC](02_SRAM_SNM/Experiment%202A%20DC%20Analysis%20of%20CMOS%20Inverter%20Voltage%20Transfer%20Characteristics%20%28VTC%29%20Using%20LTspice/README.md) | One CMOS inverter DC sweep | Historical inverter-only artefacts |
+| [2B — behavioural curves](02_SRAM_SNM/Experiment%202B%20%E2%80%94%20SRAM%20Butterfly%20Curve%20Generation/README.md) | Logistic behavioural sources | Illustration only; not transistor-level SRAM |
 | [2C — mirrored inverter](02_SRAM_SNM/Experiment%202C%20-%20Actual%20SRAM%20Butterfly%20Curve/README.md) | One physical inverter and behavioural mirror | Not a full-cell butterfly; PMOS W = 4 µm |
 | [2D — hold study](02_SRAM_SNM/Experiment%202D%20Hold%20Static%20Noise%20Margin%20%28SNM%29%20Analysis%20of%20a%206T%20SRAM%20Cell%20Using%20LTspice/README.md) | Decoupled VTC export and separate 6T hold transient | Historical single-inverter export; no validated full-cell HSNM |
 | [2E — read exercise](02_SRAM_SNM/Experiment%202E%20%E2%80%94%20Read%20Static%20Noise%20Margin%20%28RSNM%29%20Analysis%20of%20a%206T%20SRAM%20Cell%20Using%20LTspice/README.md) | Historically forced-Q read exercise | Not accepted as validated RSNM |
