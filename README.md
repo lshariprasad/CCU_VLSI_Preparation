@@ -10,7 +10,7 @@ An educational study of a conventional six-transistor SRAM bitcell, inverter vol
 
 ## Start here
 
-1. Overview — this page and the [repository map](docs/assets/repository_map.svg).
+1. Overview — this page and the [documentation index](docs/README.md).
 2. [01 — transient study](01_6T_SRAM/README.md).
 3. [02 — SNM experiments](02_SRAM_SNM/README.md).
 4. [Methodology](04_Research_Documentation/Methodology.md).
@@ -76,13 +76,13 @@ This definition follows E. Seevinck, F. J. List and J. Lohstroh, “Static-noise
 
 ### Butterfly construction
 
-![Illustrative butterfly curve and maximum-square construction](docs/assets/butterfly_method.svg)
+*A butterfly-construction teaching figure is planned but is not yet included. The mathematical method is documented in [Methodology](04_Research_Documentation/Methodology.md).*
 
 *Figure 3. Illustrative geometry only; no measured full-cell butterfly is available.*
 
 ### Historical exported inverter VTC
 
-![Plot of the exact decoupled single-inverter VTC export](docs/assets/decoupled_inverter_vtc.svg)
+*A plotted VTC figure is planned. The source export contains 1,801 samples, but no newly generated plot is included in this branch. The source is a decoupled single-inverter VTC, not a full-cell butterfly.*
 
 *Figure 4. Decoupled single-inverter VTC, generic Level-1 model, nominal 27 °C. Source: `02_SRAM_SNM/Experiment 2D Hold Static Noise Margin (SNM) Analysis of a 6T SRAM Cell Using LTspice/04_Hold_SNM_VTC.txt`. Generator: `docs/figures_src/generate_figures.py`. The 1,801 exported samples are plotted without smoothing or resampling. Single inverter only, not a full-cell butterfly.*
 
