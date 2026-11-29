@@ -1,32 +1,32 @@
 # Documentation and figure index
 
-This directory contains the project roadmap, glossary, visual assets and their reproducible source scripts.
+This directory contains the research roadmap, glossary, figure source area and the existing conceptual SVG assets.
 
-## Figure catalogue
+## Current figure catalogue
 
-| Figure | Asset | Used in | Generator | Data source | Evidence status |
-|---|---|---|---|---|---|
-| F1 — 6T bitcell | [6t_sram_concept.svg](assets/6t_sram_concept.svg) | Root README and 01 cell-design folder | Existing SVG asset | Main 6T netlist topology | Conceptual device diagram |
-| F2 — bias modes | [snm_testbench_modes.svg](assets/snm_testbench_modes.svg) | Root README | Existing SVG asset | Declared hold/read/write bias conditions | Conceptual, not simulated |
-| F3 — butterfly method | [butterfly_method.svg](assets/butterfly_method.svg) | Root README and methodology | Not generated in this branch | Analytic teaching construction | Illustrative, not measured |
-| F4 — inverter VTC | [decoupled_inverter_vtc.svg](assets/decoupled_inverter_vtc.svg) | Root README | Not generated in this branch | 2D `04_Hold_SNM_VTC.txt` export | Historical single-inverter VTC only |
-| F5 — full-cell placeholder | [full_cell_butterfly_not_run.svg](assets/full_cell_butterfly_not_run.svg) | Root README | Not generated in this branch | No full-cell dataset | NOT YET RUN |
-| F6 — validation workflow | [validation_workflow.svg](assets/validation_workflow.svg) | Root README and roadmap | Not generated in this branch | Proposed evidence-gated method | Proposed |
-| F7 — repository map | [repository_map.svg](assets/repository_map.svg) | Root README | Not generated in this branch | Current folder structure | Documentation |
-| F8 — banner | [portfolio_banner.svg](assets/portfolio_banner.svg) | Root README | Not generated in this branch | Original vector artwork required | Pending figure production |
-| F9 — social preview | [social_preview.svg](assets/social_preview.svg) | GitHub social-preview setting | Not generated in this branch | Original vector artwork required | Pending; upload manually |
+| Figure | File | Where used | Source / data | Evidence status |
+|---|---|---|---|---|
+| 6T bitcell concept | [6t_sram_concept.svg](assets/6t_sram_concept.svg) | Root README | Existing diagram; compare device/node labels with the main 6T netlist | HISTORICAL DOCUMENTATION |
+| SRAM periphery concept | [sram_array_periphery.svg](assets/sram_array_periphery.svg) | Existing documentation only | Existing SVG | CONCEPTUAL |
+| Hold/read/write modes | [snm_testbench_modes.svg](assets/snm_testbench_modes.svg) | Root README | Existing SVG; bias definitions documented in methodology | CONCEPTUAL, NOT SIMULATED |
 
-**Important:** the listed new figure assets are design targets only until the files exist and have been checked. They must not be referenced as completed outputs. The repository's existing conceptual SVGs remain in place. No measured full-cell butterfly is available.
+## Planned figures — not yet delivered
+
+The following are planned figure outputs, not files currently present in this branch: detailed transistor-level schematic redraw, butterfly-construction teaching diagram, 2D exported single-inverter VTC plot, full-cell butterfly status card, validation workflow, repository map, README banner and GitHub social-preview graphic.
+
+No full-cell butterfly plot is available because full-cell HSNM / RSNM / WSNM runs are NOT YET RUN / NOT VALIDATED. The historical 2D VTC can only support a single-inverter plot. Any future VTC plot must be generated from all native samples of the committed export, without smoothing or resampling, and must name the source path and plotting script.
+
+## Existing source assets
+
+The three currently tracked SVG files are retained at their current paths. The detailed source-generator project is not yet committed. Do not treat a missing figure source, PNG fallback or social preview as a completed item.
 
 ## Roadmap and terminology
 
 - [P9 roadmap](ROADMAP.md)
 - [Glossary and evidence-status legend](GLOSSARY.md)
 
-## Reproduction and limitations
+## Limitations
 
-There is currently no committed source generator for the proposed figure set. A real-data plot must be generated directly from the committed 2D TSV export without smoothing, resampling or data alteration, and its caption must state the exact source file, generating script and single-inverter scope.
-
-Static SVGs and explanatory diagrams do not establish circuit simulation or full-cell stability.
+The figures currently tracked in `assets/` are explanatory graphics. They are not foundry schematics, extracted layout, simulated SNM curves or evidence of circuit validation.
 
 [Back to root](../README.md) · [Roadmap](ROADMAP.md)
