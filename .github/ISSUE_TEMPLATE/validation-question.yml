@@ -1,0 +1,31 @@
+name: Validation question
+description: Ask about a circuit, bias condition, metric definition or evidence interpretation.
+title: "[Validation] "
+labels: ["validation"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: Identify the exact file and line or experiment.
+      placeholder: "File path, line and question"
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence status
+      options:
+        - HISTORICAL ARTEFACT
+        - SCRIPTED CHECK
+        - PROPOSED / NOT YET RUN
+        - PLANNED
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction details
+      description: Include simulator version, netlist, log or exported data where applicable.
+    validations:
+      required: false
