@@ -88,21 +88,15 @@ This definition follows E. Seevinck, F. J. List and J. Lohstroh, “Static-noise
 
 ### Full-cell butterfly status
 
-![Full-cell butterfly placeholder showing not yet run status](docs/assets/full_cell_butterfly_not_run.svg)
-
-*Figure 5. Full-cell HSNM / RSNM / WSNM: NOT YET RUN. No placeholder curve is plotted.*
+**Full-cell HSNM / RSNM / WSNM: NOT YET RUN.** No full-cell dataset or butterfly plot is available.
 
 ### Validation-gated workflow
 
-![Validation-gated research workflow from literature to evidence-backed report](docs/assets/validation_workflow.svg)
-
-*Figure 6. Proposed research sequence. Each stage is gated by evidence and simulator validation.*
+*The validation-gated research sequence is documented in [Methodology](04_Research_Documentation/Methodology.md) and [the P9 roadmap](docs/ROADMAP.md). A dedicated diagram is planned but not yet included.*
 
 ### Repository map
 
-![Repository structure grouped by historical, proposed and planned evidence](docs/assets/repository_map.svg)
-
-*Figure 7. Folder map with evidence labels stated in text as well as colour.*
+*The folder structure and reading order are documented in [Start here](#start-here) and [docs/README.md](docs/README.md). A dedicated map graphic is planned but not yet included.*
 
 ## Experiment map
 
