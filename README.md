@@ -1,137 +1,187 @@
-# 6T SRAM Design and Stability Analysis — LTspice / CMOS
+![6T SRAM Stability Analysis banner](docs/assets/portfolio_banner.svg)
 
-[![Simulator](https://img.shields.io/badge/simulator-LTspice-blue)](https://www.analog.com/ltspice) [![Model](https://img.shields.io/badge/MOSFET-generic%20Level--1-lightgrey)](#limitations) [![New SNM results](https://img.shields.io/badge/new%20SNM%20results-NOT%20YET%20RUN-orange)](#results-status)
+# 6T SRAM Stability Analysis
 
-Educational VLSI portfolio examining a conventional six-transistor SRAM cell, CMOS inverter transfer characteristics and static stability methodology. Existing historical LTspice experiments are retained; new benches and analysis scripts are added with unambiguous evidence status.
+LTspice - CMOS - Static Noise Margin
 
-> **Integrity note:** the historical **0.6442 V** quantity is a mirrored single-inverter VTC estimate only. It is **not** validated full-cell 6T SRAM HSNM. No full-cell HSNM, RSNM or WSNM result is claimed.
+[![Simulator](https://img.shields.io/badge/simulator-LTspice%2026.0.1-315A78)](https://www.analog.com/ltspice) [![MOS model](https://img.shields.io/badge/model-generic%20Level--1-596579)](#baseline-parameters) [![License](https://img.shields.io/badge/license-MIT-237A57)](LICENSE) [![CI](https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/workflows/ci.yml/badge.svg?branch=main)](.github/workflows/ci.yml) [![Full-cell SNM](https://img.shields.io/badge/full--cell%20SNM-NOT%20YET%20RUN-C47B16)](#results-status)
 
-## Objectives
+An educational study of a conventional six-transistor SRAM bitcell, inverter voltage-transfer characteristics and evidence requirements for hold/read/write stability extraction.
 
-1. Understand the transistor-level operation of a conventional 6T SRAM bitcell.
-2. Study inverter VTCs and butterfly construction.
-3. Develop correctly biased full-cell hold/read/write testbenches.
-4. Build reproducible data parsing, analysis and plotting tools.
-5. Separate existing simulation evidence, theoretical estimates and proposed work.
+## Start here
+
+1. Overview — this page and the [repository map](docs/assets/repository_map.svg).
+2. [01 — transient study](01_6T_SRAM/README.md).
+3. [02 — SNM experiments](02_SRAM_SNM/README.md).
+4. [Methodology](04_Research_Documentation/Methodology.md).
+5. [Validation audit](04_Research_Documentation/Validation_Audit.md).
+6. [References](05_References/references.md).
+7. [P9 roadmap](docs/ROADMAP.md).
+
+## At a glance
+
+| Exists | Evidence at the stated scope | Not yet done |
+|---|---|---|
+| 6T transistor-level LTspice netlist and historical transient artefacts | CMOS inverter VTC export exists as historical data | Full-cell HSNM / RSNM / WSNM extraction |
+| Generic Level-1 NMOS/PMOS model cards | A decoupled inverter VTC text export is available for exact plotting | Main transient Q/QB/BL/BLB numeric table |
+| Rotated-coordinate SNM geometry routine and synthetic tests | Netlist topology and declared stimulus timing can be inspected | Sizing and VDD optimisation sweeps |
+| HSNM, RSNM and WSNM deck scaffolds | Historical logs identify simulator/version metadata | 16-nm FinFET PDK, Cadence, PVT/Monte Carlo and silicon work |
+
+## Integrity and scope
+
+I used LTspice with generic Level-1 MOSFET models. I studied a CMOS inverter VTC and a 6T hold-mode transient. Full-cell HSNM, RSNM and WSNM runs are **NOT YET RUN / NOT VALIDATED**. The historical **0.6442 V** quantity is a mirrored single-inverter VTC estimate only; it is not a full-cell noise margin. I have not yet used a foundry 16-nm FinFET PDK or a Cadence flow. No PVT-corner, Monte Carlo, power-gating, assist-circuit or silicon results are claimed.
+
+All pre-existing circuit, log, raw, text-export and screenshot artefacts are retained at their original paths. A completed solver log or conceptual diagram is not evidence of correct stored-node behaviour.
+
+## Contents
+
+- [Technical background](#technical-background)
+- [Figures and data provenance](#figures-and-data-provenance)
+- [Experiment map](#experiment-map)
+- [Results status](#results-status)
+- [Baseline parameters](#baseline-parameters)
+- [Reproduction and checks](#reproduction-and-checks)
+- [P9 roadmap](#p9-roadmap)
+- [Limitations](#limitations)
+- [References and citation](#references-and-citation)
+- [Licence and author](#licence-and-author)
 
 ## Technical background
 
-A conventional 6T SRAM bitcell contains two cross-coupled CMOS inverters and two NMOS access devices. The inverters store complementary values at Q and QB; the access devices connect them to BL and BLB when WL is asserted. Static Noise Margin (SNM) is geometrically represented by the side length of the largest square embedded in each valid lobe of the butterfly. Both lobes are evaluated and the smaller margin is reported.
+### 6T bitcell operation
 
-## Tools and baseline parameters
+A conventional 6T SRAM bitcell contains two cross-coupled CMOS inverters and two NMOS access transistors. Storage nodes Q and QB hold complementary logic states. M5 and M6 connect the storage nodes to BL and BLB when WL is asserted. PMOS pull-up bodies are tied to VDD and NMOS bodies to GND in the educational netlist.
 
-| Parameter | Baseline evidence |
-|---|---|
-| Simulator | LTspice 26.0.1 (historical logs) |
-| Temperature | 27 °C (historical logs) |
-| Supply | 1.8 V in the main cell and several VTC exercises |
-| NMOS W/L | 2 µm / 0.18 µm in common cell experiments |
-| PMOS W/L | 1 µm / 0.18 µm in common cell experiments |
-| NMOS model | Generic Level-1, VTO = 0.45 V, KP = 200 µA/V², LAMBDA = 0.02 |
-| PMOS model | Generic Level-1, VTO = −0.45 V, KP = 100 µA/V², LAMBDA = 0.02 |
-| New SPICE simulations in this environment | NOT YET RUN: no ngspice/LTspice executable available |
+During **hold**, WL is low and the access devices are off. During **read**, BL and BLB are precharged high before WL is asserted; the stored-low side discharges its bitline through an access device and pull-down transistor, creating read disturb. During **write**, WL is asserted and one bitline is driven low to force the corresponding storage node down against cell feedback.
 
-Check individual netlists: historical Experiment 2C uses a 4 µm PMOS width, not the common 1 µm baseline.
+### Static noise margin
 
-## Circuit diagrams
+The butterfly method overlays the two inverter voltage-transfer characteristics in common coordinates. For each lobe, SNM is the side length of the largest square inscribed in that lobe. Both lobes are evaluated and the **smaller** margin is reported. See [Methodology](04_Research_Documentation/Methodology.md).
 
-![Conceptual 6T SRAM cell](docs/assets/6t_sram_concept.svg)
+This definition follows E. Seevinck, F. J. List and J. Lohstroh, “Static-noise margin analysis of MOS SRAM cells,” *IEEE Journal of Solid-State Circuits*, vol. 22, no. 5, 1987, pp. 748–754, [DOI: 10.1109/JSSC.1987.1052809](https://doi.org/10.1109/JSSC.1987.1052809).
 
-*Figure 1. Conceptual 6T bitcell; explanatory diagram, not a foundry schematic or layout.*
+## Figures and data provenance
 
-![SRAM array/periphery](docs/assets/sram_array_periphery.svg)
+### 6T bitcell topology
 
-*Figure 2. Conceptual SRAM array and peripheral circuitry.*
+![Six-transistor SRAM bitcell schematic with MOSFET symbols and node labels](docs/assets/6t_sram_concept.svg)
 
-![Stability test modes](docs/assets/snm_testbench_modes.svg)
+*Figure 1. Device-level teaching schematic following the terminal order in `01_6T_SRAM/6T_SRAM_Write_Read_Hold.cir`. Generic Level-1 model; body connections are stated in the figure. Not a foundry schematic or layout.*
 
-*Figure 3. Conceptual hold/read/write bias conditions; new testbenches remain unrun.*
+### Hold, read and write conditions
 
-## Experiment map and evidence
+![Conceptual hold, read and write bias conditions](docs/assets/snm_testbench_modes.svg)
 
-| Experiment | Scope | Status |
+*Figure 2. Bias conditions for discussion. Conceptual, not simulated.*
+
+### Butterfly construction
+
+![Illustrative butterfly curve and maximum-square construction](docs/assets/butterfly_method.svg)
+
+*Figure 3. Illustrative geometry only; no measured full-cell butterfly is available.*
+
+### Historical exported inverter VTC
+
+![Plot of the exact decoupled single-inverter VTC export](docs/assets/decoupled_inverter_vtc.svg)
+
+*Figure 4. Decoupled single-inverter VTC, generic Level-1 model, nominal 27 °C. Source: `02_SRAM_SNM/Experiment 2D Hold Static Noise Margin (SNM) Analysis of a 6T SRAM Cell Using LTspice/04_Hold_SNM_VTC.txt`. Generator: `docs/figures_src/generate_figures.py`. The 1,801 exported samples are plotted without smoothing or resampling. Single inverter only, not a full-cell butterfly.*
+
+### Full-cell butterfly status
+
+![Full-cell butterfly placeholder showing not yet run status](docs/assets/full_cell_butterfly_not_run.svg)
+
+*Figure 5. Full-cell HSNM / RSNM / WSNM: NOT YET RUN. No placeholder curve is plotted.*
+
+### Validation-gated workflow
+
+![Validation-gated research workflow from literature to evidence-backed report](docs/assets/validation_workflow.svg)
+
+*Figure 6. Proposed research sequence. Each stage is gated by evidence and simulator validation.*
+
+### Repository map
+
+![Repository structure grouped by historical, proposed and planned evidence](docs/assets/repository_map.svg)
+
+*Figure 7. Folder map with evidence labels stated in text as well as colour.*
+
+## Experiment map
+
+| Entry | Scope | Evidence status |
 |---|---|---|
-| [01 — 6T transient](01_6T_SRAM/README.md) | Write/hold/precharge/read timing | Historical netlist/log/raw/PNG exist; node behavior not independently verified |
-| [2A — inverter VTC](02_SRAM_SNM/Experiment%202A%20DC%20Analysis%20of%20CMOS%20Inverter%20Voltage%20Transfer%20Characteristics%20%28VTC%29%20Using%20LTspice/README.md) | One inverter DC sweep | Historical artifacts exist |
-| [2B — behavioural curves](02_SRAM_SNM/Experiment%202B%20%E2%80%94%20SRAM%20Butterfly%20Curve%20Generation/README.md) | Logistic behavioral sources | Illustration only, not transistor-level butterfly |
-| [2C — inverter mirror](02_SRAM_SNM/Experiment%202C%20-%20Actual%20SRAM%20Butterfly%20Curve/README.md) | One inverter plus behavioral mirror | Not a complete SRAM butterfly |
-| [2D — hold](02_SRAM_SNM/Experiment%202D%20Hold%20Static%20Noise%20Margin%20%28SNM%29%20Analysis%20of%20a%206T%20SRAM%20Cell%20Using%20LTspice/README.md) | Decoupled inverter VTC and separate 6T hold transient | No validated full-cell HSNM |
-| [2E — read](02_SRAM_SNM/Experiment%202E%20%E2%80%94%20Read%20Static%20Noise%20Margin%20%28RSNM%29%20Analysis%20of%20a%206T%20SRAM%20Cell%20Using%20LTspice/README.md) | Historical forced-Q sweep | Not accepted as validated RSNM |
-| [HSNM](02_SRAM_SNM/HSNM/README.md) | Paired full-cell inverter-half sweeps | NOT YET RUN |
-| [RSNM](02_SRAM_SNM/RSNM/README.md) | Paired read-bias inverter-half sweeps | NOT YET RUN |
-| [WSNM](02_SRAM_SNM/WSNM/README.md) | Bitline writeability sweep | NOT YET RUN |
+| [01 — 6T transient](01_6T_SRAM/README.md) | Write, hold, precharge and read stimulus | Historical netlist/log/raw/PNG; node behaviour NOT YET VERIFIED |
+| [2A — inverter VTC](02_SRAM_SNM/Experiment%202A%20DC%20Analysis%20of%20CMOS%20Inverter%20Voltage%20Transfer%20Characteristics%20%28VTC%29%20Using%20LTspice/README.md) | One CMOS inverter DC sweep | Historical artefacts |
+| [2B — behavioural curves](02_SRAM_SNM/Experiment%202B%20%E2%80%94%20SRAM%20Butterfly%20Curve%20Generation/README.md) | Behavioural complementary curves | Illustration only |
+| [2C — mirrored inverter](02_SRAM_SNM/Experiment%202C%20-%20Actual%20SRAM%20Butterfly%20Curve/README.md) | One physical inverter and behavioural mirror | Not a full-cell butterfly; PMOS W = 4 µm |
+| [2D — hold study](02_SRAM_SNM/Experiment%202D%20Hold%20Static%20Noise%20Margin%20%28SNM%29%20Analysis%20of%20a%206T%20SRAM%20Cell%20Using%20LTspice/README.md) | Decoupled VTC export and separate 6T hold transient | Historical single-inverter export; no validated full-cell HSNM |
+| [2E — read exercise](02_SRAM_SNM/Experiment%202E%20%E2%80%94%20Read%20Static%20Noise%20Margin%20%28RSNM%29%20Analysis%20of%20a%206T%20SRAM%20Cell%20Using%20LTspice/README.md) | Historically forced-Q read exercise | Not accepted as validated RSNM |
+| [HSNM scaffolds](02_SRAM_SNM/HSNM/README.md) | Hold-bias inverter-half DC decks | PROPOSED / NOT YET RUN |
+| [RSNM scaffolds](02_SRAM_SNM/RSNM/README.md) | Read-bias inverter-half DC decks | PROPOSED / NOT YET RUN |
+| [WSNM scaffold](02_SRAM_SNM/WSNM/README.md) | Bitline writeability sweep | PROPOSED / NOT YET RUN |
 
 ## Results status
 
-| Result | Status | Evidence |
+| Result | Status | Evidence source |
 |---|---|---|
-| CMOS inverter VTC | Historical LTspice result | Experiment 2A netlist/log/raw/PNG |
-| Decoupled inverter VTC | Historical result; 1,801 exported points | Experiment 2D `04_Hold_SNM_VTC.txt` |
-| 0.6442 V | Mirrored single-inverter VTC estimate only | Historical 2D observations |
-| Full-cell HSNM | NOT YET RUN / NOT VALIDATED | Proposed decks under `02_SRAM_SNM/HSNM/` |
-| Full-cell RSNM | NOT YET RUN / NOT VALIDATED | Proposed decks under `02_SRAM_SNM/RSNM/` |
-| WSNM | NOT YET RUN | Proposed deck under `02_SRAM_SNM/WSNM/` |
-| Main transient Q/QB/BL/BLB measured table | NOT YET EXTRACTED | Historical binary raw must be decoded/exported |
-| Sizing / VDD optimization | NOT YET RUN | `03_SRAM_Optimization/` |
+| CMOS inverter VTC | HISTORICAL ARTEFACT | Experiment 2A netlist, log, raw and PNG |
+| Decoupled inverter VTC | HISTORICAL ARTEFACT; 1,801 exported data points | Experiment 2D `04_Hold_SNM_VTC.txt` |
+| 0.6442 V | Mirrored single-inverter VTC estimate only; not full-cell HSNM | Historical Experiment 2D observations |
+| Full-cell HSNM | **NOT YET RUN / NOT VALIDATED** | Proposed decks under `02_SRAM_SNM/HSNM/` |
+| Full-cell RSNM | **NOT YET RUN / NOT VALIDATED** | Proposed decks under `02_SRAM_SNM/RSNM/` |
+| Full-cell WSNM | **NOT YET RUN / NOT VALIDATED** | Proposed deck under `02_SRAM_SNM/WSNM/` |
+| Main transient Q/QB/BL/BLB table | **NOT YET EXTRACTED** | Historical binary raw file; no numerical extraction committed |
+| Sizing and VDD optimisation | **NOT YET RUN** | `03_SRAM_Optimization/` |
 
-## Reproduction
+## Baseline parameters
 
-Install Python dependencies and execute local checks:
+| Parameter | Value | Scope / source |
+|---|---:|---|
+| Supply voltage | 1.8 V | Main 6T transient deck and common exercises |
+| NMOS W/L | 2 µm / 0.18 µm | Main cell netlist |
+| PMOS W/L | 1 µm / 0.18 µm | Main cell netlist |
+| NMOS model | Level-1; VTO = 0.45 V, KP = 200 µ, LAMBDA = 0.02 | Main cell netlist |
+| PMOS model | Level-1; VTO = −0.45 V, KP = 100 µ, LAMBDA = 0.02 | Main cell netlist |
+| Temperature | 27 °C | Historical LTspice logs |
+| Simulator | LTspice 26.0.1 | Historical LTspice logs |
+| Experiment 2C exception | PMOS W = 4 µm | Experiment 2C netlist |
 
-```bash
-python -m pip install -r 02_SRAM_SNM/Analysis_Scripts/requirements.txt
-bash 02_SRAM_SNM/Analysis_Scripts/run_all.sh
-```
+## Reproduction and checks
 
-The parser accepts CSV/TSV and basic ASCII real raw data. Binary LTspice raw should first be exported from the simulator.
+Python 3.10 or later is recommended. Analysis utilities require NumPy and Matplotlib; pinned test tools are listed in `requirements-dev.txt`.
 
-ngspice batch command, when installed:
-
-```bash
-ngspice -b -o run.log -r run.raw path/to/circuit.cir
-```
-
-LTspice batch command on Windows (adapt executable location):
+Windows PowerShell:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\ADI\LTspice\LTspice.exe" -b .\path\to\circuit.cir
+py -3 -m pip install -r .\02_SRAM_SNM\Analysis_Scripts\requirements.txt
+py -3 -m pip install -r requirements-dev.txt
+py -3 -m pytest
+py -3 scripts\check_all.py
 ```
+
+Linux/macOS:
+
+```bash
+python3 -m pip install -r 02_SRAM_SNM/Analysis_Scripts/requirements.txt
+python3 -m pip install -r requirements-dev.txt
+python3 -m pytest
+python3 scripts/check_all.py
+```
+
+Convenience targets: `make links`, `make tests`, `make check`. These checks do not run LTspice. To reproduce historical SPICE simulations, open the relevant existing `.cir` deck in LTspice 26.0.1; the commands above are software checks only.
+
+## P9 roadmap
+
+The [roadmap](docs/ROADMAP.md) maps current generic Level-1 baseline work and proposed measurement scaffolds to the research stages.
 
 ## Limitations
 
-- Generic Level-1 MOSFET models are educational, not a foundry PDK.
-- They do not provide predictive modern short-channel behavior, accurate leakage, statistical mismatch/variability, PVT corners, or layout/interconnect parasitics.
-- No silicon measurement, extracted layout, full SRAM macro or sense-amplifier validation is claimed.
-- Solver convergence logs do not prove correct functional behavior.
-- The 0.6442 V quantity is not validated full-cell HSNM.
-- New full-cell HSNM, RSNM, WSNM and sizing-sweep results remain NOT YET RUN.
+Generic Level-1 MOSFET models are educational and are not predictive foundry compact models. No 16-nm FinFET PDK, Cadence flow, PVT-corner or Monte Carlo run, power-gating/assist implementation, extracted layout, fabricated macro or silicon measurement is included. A 6T transient sequence does not itself establish HSNM, RSNM or WSNM. A geometric algorithm does not validate the provenance or bias of its input curves.
 
-## Future work
+## References and citation
 
-1. Execute and validate full-cell hold/read/write testbenches.
-2. Export paired transfer curves and independently review the rotated SNM extraction.
-3. Export the main transient raw data to produce measured Q/QB/BL/BLB values.
-4. Run controlled transistor-sizing and VDD sweeps only after testbench validation.
-5. Use predictive compact models/PDKs only when legitimately available.
+See [verified reference register](05_References/references.md), [BibTeX database](05_References/references.bib) and [CITATION.cff](CITATION.cff).
 
-## References
+## Licence and author
 
-- E. Seevinck, F. J. List and J. Lohstroh, “Static-noise margin analysis of MOS SRAM cells,” *IEEE Journal of Solid-State Circuits*, 1987. DOI: [10.1109/JSSC.1987.1052809](https://doi.org/10.1109/JSSC.1987.1052809).
-- Additional sources: [verified references](05_References/references.md) and [BibTeX](05_References/references.bib).
+Released under the [MIT Licence](LICENSE).
 
-## Repository structure
-
-```text
-01_6T_SRAM/              Main 6T transient study and circuit diagrams
-02_SRAM_SNM/             VTC, butterfly, HSNM, RSNM and WSNM
-  Analysis_Scripts/      Export parser, rotated SNM, plotting, tests
-  HSNM/                  Hold-mode full-cell bench scaffolds
-  RSNM/                  Read-mode full-cell bench scaffolds
-  WSNM/                  Bitline writeability scaffold
-03_SRAM_Optimization/   Planned sizing and VDD sweeps
-04_Research_Documentation/ Validation audit and methodology
-05_References/           Verified DOI/official reference register
-06_Project_Reports/      Three PDFs and source documents
-scripts/                 Repository and link validation
-windows/                 Windows PowerShell and Git Bash helpers
-```
+Author: **[FULL NAME AS ON PASSPORT]** (identity spelling requires manual confirmation). Repository maintainer: [@lshariprasad](https://github.com/lshariprasad).
