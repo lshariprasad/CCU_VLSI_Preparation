@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -98,6 +99,48 @@ def validate_summary(data: dict[str, Any]) -> list[str]:
         ):
             errors.append("ci_smoke_test.workflow_run_url must reference this repository's Actions run")
 
+    history = data.get("smoke_test_history")
+    if not isinstance(history, list) or not history:
+        errors.append("smoke_test_history must be a non-empty list")
+        history = []
+
+    for index, record in enumerate(history):
+        prefix = f"smoke_test_history[{index}]"
+        if not isinstance(record, dict):
+            errors.append(f"{prefix} must be an object")
+            continue
+
+        if record.get("status") != "PASS":
+            errors.append(f"{prefix}.status must be PASS")
+        if record.get("tool") != "ngspice" or not record.get("version"):
+            errors.append(f"{prefix} must identify ngspice and its version")
+
+        run_url = record.get("workflow_run_url")
+        if not isinstance(run_url, str) or not run_url.startswith(
+            "https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/runs/"
+        ):
+            errors.append(f"{prefix}.workflow_run_url must reference this repository's Actions run")
+
+        source_commit = record.get("source_commit")
+        if not isinstance(source_commit, str) or re.fullmatch(r"[0-9a-f]{40}", source_commit) is None:
+            errors.append(f"{prefix}.source_commit must be a 40-character hexadecimal SHA")
+
+        rows = record.get("transient_data_rows")
+        if isinstance(rows, bool) or not isinstance(rows, int) or rows <= 0:
+            errors.append(f"{prefix}.transient_data_rows must be a positive integer")
+
+        elapsed = record.get("elapsed_seconds")
+        if (
+            isinstance(elapsed, bool)
+            or not isinstance(elapsed, (int, float))
+            or not math.isfinite(elapsed)
+            or elapsed <= 0
+        ):
+            errors.append(f"{prefix}.elapsed_seconds must be a positive finite number")
+
+        if "smoke test only" not in str(record.get("scope", "")).lower():
+            errors.append(f"{prefix}.scope must retain the smoke-test limitation")
+
     return errors
 
 
@@ -122,7 +165,8 @@ def main() -> int:
         "results_summary.json is valid: "
         f"{data['evidence_status']}; "
         f"{sum(value is not None for value in data['metrics'].values())} "
-        "validated SRAM metrics populated."
+        "validated SRAM metrics populated; "
+        f"{len(data['smoke_test_history'])} ngspice smoke-test record(s)."
     )
     return 0
 
