@@ -68,7 +68,7 @@ jobs:
           paths="$(git diff --cached --name-only)"
           while IFS= read -r path; do
             case "$path" in
-              docs/assets/*.png|docs/assets/*.pdf|06_Project_Reports/*.pdf|06_Project_Reports/LINK_CHECK_REPORT.md) ;;
+              docs/assets/*.png|docs/assets/*.pdf|06_Project_Reports/*.pdf|06_Project_Reports/LINK_CHECK_REPORT.md|06_Project_Reports/verification/*.pdfinfo.txt|06_Project_Reports/verification/*.pdffonts.txt) ;;
               *) echo "Unexpected changed path: $path"; exit 1 ;;
             esac
           done <<< "$paths"
