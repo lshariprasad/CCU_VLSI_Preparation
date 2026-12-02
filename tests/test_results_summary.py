@@ -64,6 +64,17 @@ class ResultsSummaryTests(unittest.TestCase):
             any("scope must retain the smoke-test limitation" in error for error in errors)
         )
 
+    def test_latest_smoke_test_must_match_history(self) -> None:
+        self.summary["latest_ci_smoke_test"]["transient_data_rows"] = 1
+        errors = validate_summary(self.summary)
+        self.assertTrue(
+            any(
+                "latest_ci_smoke_test.transient_data_rows must match the last smoke_test_history record"
+                in error
+                for error in errors
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
