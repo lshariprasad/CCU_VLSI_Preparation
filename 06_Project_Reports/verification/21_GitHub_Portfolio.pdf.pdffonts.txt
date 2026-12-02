@@ -1,0 +1,6 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+KNCFKN+DejaVuSerif                   CID TrueType      Identity-H       yes yes yes      4  0
+EXKNIC+DejaVuSerif-Bold              CID TrueType      Identity-H       yes yes yes      6  0
+KRZXNI+DejaVuSerif-Italic            CID TrueType      Identity-H       yes yes yes     25  0
+KXMRJN+DejaVuSansMono                CID TrueType      Identity-H       yes yes yes     27  0
