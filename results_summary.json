@@ -35,7 +35,8 @@
     "source_commit": "a80b15b1419f2ce2a80ce94620696fa4c3d85574",
     "transient_data_rows": 3262,
     "elapsed_seconds": 0.018,
-    "scope": "The dedicated ci/ngspice/6t_transient_smoke.cir solver smoke test only. It does not validate functional write, hold, read, HSNM, RSNM, WSNM or trip-point behaviour."
+    "scope": "The dedicated ci/ngspice/6t_transient_smoke.cir solver smoke test only. It does not validate functional write, hold, read, HSNM, RSNM, WSNM or trip-point behaviour.",
+    "superseded_by": "latest_ci_smoke_test"
   },
   "smoke_test_history": [
     {
@@ -48,6 +49,30 @@
       "transient_data_rows": 3262,
       "elapsed_seconds": 0.022,
       "scope": "The dedicated ci/ngspice/6t_transient_smoke.cir solver smoke test only. It does not validate functional write, hold, read, HSNM, RSNM, WSNM or trip-point behaviour."
+    },
+    {
+      "recorded_on": "2026-12-02",
+      "status": "PASS",
+      "tool": "ngspice",
+      "version": "45.2",
+      "workflow_run_url": "https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/runs/46862952772",
+      "source_commit": "55001f22be3f37687418144b5656ddae8ba0d1bc",
+      "transient_data_rows": 3262,
+      "analysis_seconds": 0.0118757,
+      "elapsed_seconds": 0.014,
+      "scope": "The dedicated ci/ngspice/6t_transient_smoke.cir solver smoke test only. It does not validate functional write, hold, read, HSNM, RSNM, WSNM or trip-point behaviour."
     }
-  ]
+  ],
+  "latest_ci_smoke_test": {
+    "recorded_on": "2026-12-02",
+    "status": "PASS",
+    "tool": "ngspice",
+    "version": "45.2",
+    "workflow_run_url": "https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/runs/46862952772",
+    "source_commit": "55001f22be3f37687418144b5656ddae8ba0d1bc",
+    "transient_data_rows": 3262,
+    "analysis_seconds": 0.0118757,
+    "elapsed_seconds": 0.014,
+    "scope": "The dedicated ci/ngspice/6t_transient_smoke.cir solver smoke test only. It does not validate functional write, hold, read, HSNM, RSNM, WSNM or trip-point behaviour."
+  }
 }

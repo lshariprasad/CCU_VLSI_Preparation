@@ -141,6 +141,33 @@ def validate_summary(data: dict[str, Any]) -> list[str]:
         if "smoke test only" not in str(record.get("scope", "")).lower():
             errors.append(f"{prefix}.scope must retain the smoke-test limitation")
 
+    latest_smoke = data.get("latest_ci_smoke_test")
+    if not isinstance(latest_smoke, dict):
+        errors.append("latest_ci_smoke_test must be an object")
+    elif not history:
+        errors.append("latest_ci_smoke_test requires a history record")
+    else:
+        latest_record = history[-1]
+        for field in (
+            "recorded_on",
+            "status",
+            "tool",
+            "version",
+            "workflow_run_url",
+            "source_commit",
+            "transient_data_rows",
+            "analysis_seconds",
+            "elapsed_seconds",
+            "scope",
+        ):
+            if latest_smoke.get(field) != latest_record.get(field):
+                errors.append(
+                    f"latest_ci_smoke_test.{field} must match the last smoke_test_history record"
+                )
+
+    if isinstance(smoke, dict) and smoke.get("superseded_by") != "latest_ci_smoke_test":
+        errors.append("ci_smoke_test must point to latest_ci_smoke_test as its successor")
+
     return errors
 
 
