@@ -1,75 +1,50 @@
-# Technical Validation Audit
+# Validation audit: live repository review
 
-**Audit date:** 28 November 2026  
-**Repository:** lshariprasad/CCU_VLSI_Preparation  
-**Branch:** portfolio-upgrade  
-**Evidence reviewed:** initial GitHub tree, netlists, historical logs, observation text, exported 2D VTC text table and documented plot/raw artifact names. No new SPICE execution was available.
+**Scope:** static review of the public repository's `main` branch before this upgrade branch was created. The supplied ZIP and research-plan PDF were not attached to this conversation, so their contents and Section 10 wording could not be independently audited. No simulator execution was performed.
 
 ## Executive finding
 
-The existing repository demonstrates a conventional 6T cell topology and several educational CMOS transfer-characteristic exercises. It does not establish a validated full-cell HSNM, RSNM, WSNM, or numerically verified transient read/write result. The historical 0.6442 V value is a mirrored single-inverter VTC estimate only and is not full-cell HSNM.
+The repository evidences generic Level-1 LTspice model use, a CMOS inverter VTC and a 6T hold-mode transient. Full-cell HSNM, RSNM and WSNM remain NOT YET RUN / NOT VALIDATED. The historical 0.6442 V quantity is a mirrored single-inverter VTC estimate only, not full-cell HSNM. The project has not yet used a foundry 16-nm FinFET PDK or a Cadence flow.
 
-## Pass/fail audit
+## Six-deck review
 
-| Check | Result | Evidence / explanation |
+Line numbers refer to the unchanged historical deck contents on `main`. The observations below are static review questions and are not simulator-confirmed defects. No deck changes are applied.
+
+| File | Line(s) | Issue / question | Why it matters | Proposed follow-up | Status |
+|---|---:|---|---|---|---|
+| `01_6T_SRAM/6T_SRAM_Write_Read_Hold.cir` | 8–14, 17–21, 42–43 | WL/WE/PRE have PWL transitions; PRE is asserted during part of the nominal hold interval. | Intended phase labels do not prove successful write, retention, precharge or read behaviour. | Run with LTspice, inspect Q/QB/BL/BLB and export exact samples. | NOT APPLIED - needs simulator validation |
+| `02_SRAM_SNM/HSNM/full_cell_hsnm_left.cir` | 7–18 | Both inverter halves and access devices are instantiated; the unswept input is held at 0 V. | The fixed input can constrain the other half and affect the intended complementary curve construction. | Verify device operating points, isolation assumption and common-coordinate mapping. | NOT APPLIED - needs simulator validation |
+| `02_SRAM_SNM/HSNM/full_cell_hsnm_right.cir` | 7–17 | Complementary input sweep; the other input is held at 0 V. | Same fixed-state and pairing concern as the left deck. | Review paired curves and state assumptions in simulator. | NOT APPLIED - needs simulator validation |
+| `02_SRAM_SNM/RSNM/full_cell_rsnm_left.cir` | 6–17 | WL, BL and BLB are set to VDD; the other inverter input is held at 0 V. | Read disturb depends on stored state and access/pull-down path; a clamped input can change interpretation. | Verify read state and loaded inverter response. | NOT APPLIED - needs simulator validation |
+| `02_SRAM_SNM/RSNM/full_cell_rsnm_right.cir` | 6–16 | Complementary input sweep with the other input fixed at 0 V. | Same common-coordinate and read-state concern. | Validate the pair and coordinate mapping. | NOT APPLIED - needs simulator validation |
+| `02_SRAM_SNM/WSNM/write_margin_bitline_sweep.cir` | 6–7, 19–20 | The deck combines `.ic` with a `.dc` sweep. LTspice's treatment must be verified; write-trip may also be sweep-direction dependent. | The initial state and hysteresis can determine the observed switching point; a DC operating point may not represent a transient write event. | Confirm simulator semantics; evaluate forward/reverse sweep or a justified transient method. | NOT APPLIED - needs simulator validation |
+
+## Bias review
+
+| Bench | Declared bias | Static reading |
 |---|---|---|
-| 6T transistor topology | PASS | Main netlist has two cross-coupled CMOS inverters and two NMOS access transistors. Pull-down NMOS devices connect storage nodes to ground, PMOS pull-ups connect to VDD, and access devices connect Q/QB to BL/BLB. |
-| Transistor gate/drain/body mapping | PASS with naming clarification | M1/M3 are pull-down NMOS, M2/M4 pull-up PMOS, M5/M6 access NMOS; NMOS bodies are grounded and PMOS bodies tied to VDD. |
-| Hold bias | PASS at boundary level | Historical hold-verification deck uses WL = 0 V, BL = BLB = 1.8 V, VDD = 1.8 V. The log reports operating-point convergence but does not prove exact retained node values. |
-| 2D DC sweep is full-cell HSNM | FAIL | Historical 2D VTC deck is a decoupled inverter arrangement with a swept source on the inverter input; it is not the full cross-coupled six-device cell characteristic. |
-| 2E sweep is valid RSNM | FAIL | Historical 2E deck directly forces node Q using an ideal voltage source while feedback remains coupled. It constrains a storage node and does not independently measure both inverter half-cell transfer curves in common coordinates. |
-| 2C is actual full-cell butterfly | FAIL | Its netlist contains one CMOS inverter and a behavioral mirror source (1.8 − V(OUT)); no six-device latch. The PMOS width in that deck is 4 µm. |
-| 2B behavioral curve scope | PASS as illustration only | Logistic behavioral sources demonstrate complementary curves, not a transistor-level SRAM cell or SNM testbench. |
-| Maximum-square implementation | PARTIALLY IMPLEMENTED | A 45° rotated VTC-gap routine and analytic synthetic geometry test are present. It can calculate geometric margins from supplied curves; it does not prove circuit bias, topology or coordinate correctness. |
-| Both butterfly lobes evaluated | PASS in script | Script evaluates u<0 and u>0 peaks separately and returns the smaller margin. It must only be used after source curves are validated. |
-| Transient write/read behavior | NOT YET VERIFIED | Historical log records transient execution and UIC/skip-op-point behavior but does not contain Q/QB/BL/BLB values. Binary raw data must be exported and measured. |
-| Device model declarations | PASS with limitations | Generic Level-1 NMOS/PMOS models are explicitly declared; historical logs warn that device width/length is shorter/narrower than recommended for Level-1 MOSFETs. |
-| W/L consistency | PASS with per-experiment exception | Common cell decks use NMOS 2 µm/0.18 µm and PMOS 1 µm/0.18 µm. Experiment 2C has PMOS W = 4 µm. |
-| Temperature | PASS as historical metadata | Historical LTspice logs report nominal 27 °C. Proposed decks specify .temp 27. |
-| β and γ strength ratios | NOT QUANTIFIED | Width ratios alone are not drive-strength ratios; derive from device current at declared bias. No characterization sweep is yet run. |
-| 0.6442 V caveat | PASS, preserved | The number remains a mirrored single-inverter VTC estimate, never described as validated full-cell HSNM. |
+| HSNM | WL = 0; BL = BLB = VDD | Hold bias is consistent with access devices disabled. Fixed-input and pair interpretation remain open. |
+| RSNM | WL = VDD; BL = BLB = VDD | Nominal read bias is declared. Fixed-input/state loading requires review. |
+| WSNM | WL = VDD; one bitline is swept through a resistor; complementary bitline is at VDD | Write stimulus is scaffolded; DC/initial-state/sweep-direction semantics need simulator validation. |
 
-## Data evidence
+## Historical VTC evidence
 
-The historical 2D exported text file contains one header plus 1,801 numeric samples over 0–1.8 V at 1 mV step. It records a single inverter-like falling VTC response. It is not a full-cell butterfly dataset.
+The exported file `02_SRAM_SNM/Experiment 2D Hold Static Noise Margin (SNM) Analysis of a 6T SRAM Cell Using LTspice/04_Hold_SNM_VTC.txt` is a decoupled single-inverter VTC. It is not a full-cell butterfly. The exported table has one header and 1,801 numeric points. The corresponding figure must retain the data's original values without smoothing or resampling.
 
-Historical log files identify LTspice 26.0.1 on Windows and 27 °C. Solver convergence is not proof of correct logic-level operation. Main transient raw data and plot screenshots remain historical artifacts; exact numeric Q/QB/BL/BLB values at specified times are not available in this audit.
+## Required integrity statements
 
-## Corrective actions in this branch
+- I used LTspice with generic Level-1 MOSFET models.
+- I studied a CMOS inverter VTC and a 6T hold-mode transient.
+- Full-cell HSNM, RSNM and WSNM runs are NOT YET RUN / NOT VALIDATED.
+- The earlier mirrored-inverter estimate is not a full-cell noise margin.
+- I have not yet used a foundry 16-nm FinFET PDK or a Cadence flow.
 
-- Re-labelled 2B as a behavioral illustration only.
-- Re-labelled 2C as one physical inverter plus a behavioral mirrored response.
-- Added paired HSNM/RSNM physical inverter-half DC sweep scaffolds with independent input sources and explicit hold/read bias.
-- Added a WSNM bitline sweep scaffold and separate metric definition.
-- Added CSV/TSV and basic ASCII real raw parser, 45° rotated VTC-gap calculator, plot utility and synthetic geometry tests.
-- Updated 6T observation notes to avoid unsupported claims about successful write, hold, precharge and read operation.
-- Preserved the 0.6442 V single-inverter estimate caveat.
+## Simulator status
 
-## Remaining limitations
+No LTspice executable or simulator session was available to this audit. No new deck execution, convergence result, DC sweep, transient waveform or numeric cell stability result is asserted.
 
-1. The proposed SPICE benches have NOT YET RUN; check simulator syntax and confirm intended cell/testbench topology before interpreting output.
-2. The paired half-cell DC characterization must be simulator-tested and its common-coordinate mapping independently checked.
-3. Main binary LTspice raw files must be exported to CSV/TSV to produce exact transient measurements.
-4. No validated full-cell HSNM, RSNM, WSNM or optimized β/γ metric exists yet.
-5. Generic Level-1 models are not foundry-calibrated and omit predictive modern short-channel effects, mismatch, statistical variability, PVT corners, leakage detail and layout parasitics.
-6. No process node, silicon measurement, extracted layout or fabricated macro is claimed.
+## Evidence status legend
 
-## Commands
+See [Glossary](../docs/GLOSSARY.md#evidence-status-legend).
 
-ngspice batch mode (once installed):
-
-```bash
-ngspice -b -o run.log -r run.raw circuit.cir
-```
-
-LTspice batch mode on Windows (adapt path):
-
-```powershell
-& "$env:LOCALAPPDATA\Programs\ADI\LTspice\LTspice.exe" -b .\circuit.cir
-```
-
-Analysis unit tests:
-
-```bash
-python -m unittest discover -s 02_SRAM_SNM/Analysis_Scripts -p "test_*.py" -v
-```
+[Back to root](../README.md) · [Methodology](Methodology.md)

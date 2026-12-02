@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a documentation, script or repository validation problem.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      placeholder: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: Commands, file paths and expected/actual behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Python, operating system and LTspice version if relevant. Do not include secrets.
+    validations:
+      required: false

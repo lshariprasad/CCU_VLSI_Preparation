@@ -1,24 +1,26 @@
-# Full-cell HSNM testbench
+# Hold static noise margin decks
 
-**Status: NOT YET RUN.** No full-cell HSNM value is reported.
+## Purpose
 
-The two decks retain both physical inverter halves and both access devices while opening the latch feedback at the inverter-gate interface. Independent DC sources drive QIN and QBIN in separate left/right runs. For hold mode, WL = 0 V and BL = BLB = VDD, so the access devices are intended to be off.
+Proposed hold-mode inverter-half DC sweep decks. They have not been run or validated.
 
-| Parameter | Value |
-|---|---:|
-| VDD | 1.8 V |
-| NMOS W/L | 2 µm / 0.18 µm |
-| PMOS W/L | 1 µm / 0.18 µm |
-| Model | Generic Level-1 |
-| Temperature | 27 °C |
-| Sweep | 0–1.8 V, 1 mV |
-| Simulator | ngspice or LTspice; NOT YET RUN |
+## Contents
 
-Run both decks:
+| File | What it is | Evidence status |
+|---|---|---|
+| [full_cell_hsnm_left.cir](full_cell_hsnm_left.cir) | Sweep the left inverter input | PROPOSED / NOT YET RUN |
+| [full_cell_hsnm_right.cir](full_cell_hsnm_right.cir) | Sweep the complementary inverter input | PROPOSED / NOT YET RUN |
 
-```bash
-ngspice -b -o hsnm_left.log -r hsnm_left.raw full_cell_hsnm_left.cir
-ngspice -b -o hsnm_right.log -r hsnm_right.raw full_cell_hsnm_right.cir
-```
+## How to reproduce
 
-Export both transfer curves and validate their common-coordinate mapping and lobe geometry before extracting a number. The historical 0.6442 V remains a mirrored single-inverter VTC estimate only, not full-cell HSNM.
+There is no simulation result to reproduce. Open each deck in LTspice and verify device operating points, fixed-input loading, and paired-curve coordinate mapping before interpreting any outputs.
+
+## Limitations
+
+Declared hold bias is WL=0 and BL=BLB=VDD. Both inverter halves and both access devices are present; the unswept input source is fixed at 0 V. This arrangement requires simulator validation and independent review of the resulting common-coordinate transfer curves.
+
+## Evidence status legend
+
+See [Glossary](../../docs/GLOSSARY.md#evidence-status-legend).
+
+[Back to root](../../README.md) · [Previous: analysis scripts](../Analysis_Scripts/README.md) · [Next: RSNM](../RSNM/README.md)

@@ -112,7 +112,7 @@ The project uses generic Level-1 devices and is not calibrated to a foundry. The
 
 ## Future improvements
 
-Implement validated full-cell HSNM and RSNM testbenches, define a separate writeability metric, validate numerical geometry algorithms on analytic test cases, run sizing and supply-voltage sweeps with an available simulator, add realistic device models only when properly licensed, and consider read-decoupled 7T/8T/10T architectures as literature-backed future work rather than results of this project.
+Implement full-cell HSNM and RSNM testbenches, then validate them; define a separate writeability metric, validate numerical geometry algorithms on analytic test cases, run sizing and supply-voltage sweeps with an available simulator, add realistic device models only when properly licensed, and consider read-decoupled 7T/8T/10T architectures as literature-backed future work rather than results of this project.
 
 ## Conclusion
 

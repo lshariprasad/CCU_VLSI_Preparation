@@ -17,3 +17,7 @@ A replacement methodological scaffold is in `../../RSNM/`. It retains read bias 
 | Simulator | LTspice 26.0.1 in historical log |
 
 No numerical RSNM is currently reported.
+
+## Evidence status legend
+
+Evidence labels used in this directory are defined in the [repository glossary](../../docs/GLOSSARY.md#evidence-status-legend). Historical artefacts are retained source material; scripted checks validate software only; proposed work has not been run; planned work has no corresponding run.

@@ -1,44 +1,52 @@
-# Reproducible Simulation Methodology
+# Reproducible simulation methodology
 
-## Baseline
+## Established baseline
 
-Historical logs identify LTspice 26.0.1 for Windows and nominal temperature 27 °C. Several exercises use VDD = 1.8 V, NMOS W/L = 2 µm / 0.18 µm, PMOS W/L = 1 µm / 0.18 µm, and generic Level-1 models:
+The repository's historical logs identify LTspice 26.0.1 and nominal 27 °C. The main 6T deck uses VDD = 1.8 V, NMOS W/L = 2 µm / 0.18 µm, PMOS W/L = 1 µm / 0.18 µm, and generic Level-1 MOSFET models:
 
 ```spice
 .model NM NMOS (LEVEL=1 VTO=0.45 KP=200u LAMBDA=0.02)
 .model PM PMOS (LEVEL=1 VTO=-0.45 KP=100u LAMBDA=0.02)
 ```
 
-These are educational models, not foundry-calibrated compact models. They do not provide predictive short-channel behavior, process/mismatch variation, statistical yield, detailed leakage, PVT corners or layout parasitics.
+These model cards are educational. They are not calibrated to a foundry process and do not provide predictive modern short-channel behaviour.
 
-## Workflow
+## Functional sequence
 
-1. Record source netlist path and commit identifier.
-2. Check device terminal connectivity, model names, units and bias sources.
-3. Run the declared simulator and record its version and exact command.
-4. Preserve logs and raw waveforms.
-5. Export traces to CSV/TSV for independent analysis.
-6. Generate figures from committed numeric data with the generating script.
-7. Report metrics only after validating topology, bias, convergence and extraction assumptions.
+The main transient source deck applies a write stimulus, a hold interval with precharge control asserted during part of that interval, a read stimulus and a final hold interval. See [01_6T_SRAM](../01_6T_SRAM/README.md). Intended phases are not proof of the resulting node state. Q/QB/BL/BLB behaviour remains NOT YET VERIFIED and the numerical table remains NOT YET EXTRACTED.
 
-## Butterfly and SNM
+## Butterfly construction and SNM geometry
 
-A butterfly is made from the two cross-coupled inverter transfer characteristics represented in common coordinates. The standard rotated-coordinate transformation is u=(x−y)/√2 and v=(x+y)/√2. The vertical gap between the transformed curves is the diagonal of an inscribed square; the square side is |Δv|/√2. Evaluate both lobes and report the smaller maximum.
+A butterfly is formed by combining two inverter transfer characteristics in common coordinates. Define rotated coordinates:
 
-The analysis routine is geometry-only: it cannot determine whether the source curves represent a correctly biased full-cell hold or read testbench. Validate topology and common-coordinate mapping independently.
+`u = (x - y) / √2`, `v = (x + y) / √2`.
 
-## Reproduction commands
+The vertical gap `|Δv|` between transformed curves is the diagonal of a square oriented at 45° in the original voltage plane. The square side is `|Δv| / √2`. Determine the largest inscribed square in each lobe and report the smaller lobe's side length.
 
-ngspice:
+The script in [Analysis_Scripts](../02_SRAM_SNM/Analysis_Scripts/README.md) performs a numerical geometry operation on supplied curves. It cannot verify the source deck, bias, device topology or coordinate mapping. It must not be used to label a single-inverter VTC as full-cell SNM.
 
-```bash
-ngspice -b -o run.log -r run.raw circuit.cir
-```
+## Evidence-gated run sequence
 
-LTspice for Windows (adapt executable path):
+1. Review literature and state the metric definition.
+2. Inspect the 6T netlist and model declarations.
+3. Check functional operation under hold/read/write bias.
+4. Confirm baseline state behaviour is correct and repeatable.
+5. Only then extract stability/writeability metrics.
+6. Perform controlled VDD and sizing/fin-count sweeps only after baseline validation.
+7. Add PVT/statistical work only with appropriate model support.
+8. Introduce power-gating and assist techniques only after a stable baseline exists.
+9. Preserve a reproducible research record for each result.
 
-```powershell
-& "$env:LOCALAPPDATA\Programs\ADI\LTspice\LTspice.exe" -b .\circuit.cir
-```
+## Reproduction
 
-No new SPICE results are claimed until corresponding logs/raw exports are committed.
+Analysis scripts and tests are documented under [02_SRAM_SNM/Analysis_Scripts](../02_SRAM_SNM/Analysis_Scripts/README.md). Running those scripts does not execute LTspice. New SPICE work must retain the netlist, log and raw waveform with the simulator version and model card recorded.
+
+## Limitations
+
+No foundry 16-nm FinFET PDK or Cadence flow has been used. Full-cell HSNM, RSNM and WSNM runs are NOT YET RUN / NOT VALIDATED. No VDD optimisation, fin-count sweep, PVT, Monte Carlo, power-gating, assist or silicon result exists.
+
+## Evidence status legend
+
+See [Glossary](../docs/GLOSSARY.md#evidence-status-legend).
+
+[Back to root](../README.md) · [Validation audit](Validation_Audit.md)

@@ -30,3 +30,7 @@ Open `02_SRAM_Butterfly.cir` in LTspice and run the DC sweep. Use it only as a b
 
 ## Limitations
 The curve centre and transition sharpness are parameters in the behavioural equations, not values extracted from a MOSFET cell. Use Experiments 2D/2E and their future validated full-cell testbenches for stability analysis.
+
+## Evidence status legend
+
+Evidence labels used in this directory are defined in the [repository glossary](../../docs/GLOSSARY.md#evidence-status-legend). Historical artefacts are retained source material; scripted checks validate software only; proposed work has not been run; planned work has no corresponding run.
