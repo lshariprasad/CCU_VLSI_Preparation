@@ -30,3 +30,7 @@ The three currently tracked SVG files are retained at their current paths. The d
 The figures currently tracked in `assets/` are explanatory graphics. They are not foundry schematics, extracted layout, simulated SNM curves or evidence of circuit validation.
 
 [Back to root](../README.md) · [Roadmap](ROADMAP.md)
+
+## Evidence status legend
+
+Evidence labels used in this directory are defined in the [repository glossary](GLOSSARY.md#evidence-status-legend). Historical artefacts are retained source material; scripted checks validate software only; proposed work has not been run; planned work has no corresponding run.

@@ -17,3 +17,7 @@
 | Simulator | LTspice 26.0.1 in archived log |
 
 A full-cell loop-broken hold-bias scaffold is in `../../HSNM/`. It has NOT YET RUN and produces no result in this repository.
+
+## Evidence status legend
+
+Evidence labels used in this directory are defined in the [repository glossary](../../docs/GLOSSARY.md#evidence-status-legend). Historical artefacts are retained source material; scripted checks validate software only; proposed work has not been run; planned work has no corresponding run.

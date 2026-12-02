@@ -31,3 +31,7 @@ windows\push_to_github.cmd "C:\Users\SRIKR\work\portfolio-export"
 The PowerShell helper checks that fetch and push remotes exactly equal `https://github.com/lshariprasad/CCU_VLSI_Preparation.git`, checks branch `portfolio-upgrade`, overlays files without deleting historical artifacts, commits in logical groups, rechecks the remote/branch/changed paths, then pushes only that branch. It does not merge. After the push, re-read changed files on GitHub and open a PR into `main` for review.
 
 Do not copy Bash syntax into CMD. If using Git Bash, run the .sh helper from Git Bash only.
+
+## Evidence status legend
+
+Evidence labels used in this directory are defined in the [repository glossary](../docs/GLOSSARY.md#evidence-status-legend). Historical artefacts are retained source material; scripted checks validate software only; proposed work has not been run; planned work has no corresponding run.

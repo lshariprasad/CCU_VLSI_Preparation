@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650">
+  <title>6T SRAM cell circuit diagram</title>
+  <desc>Conceptual six-transistor SRAM bitcell with cross-coupled inverters and access transistors; explanatory, not a foundry layout.</desc>
 <defs><style>.wire{stroke:#243447;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.tx{stroke:#1769aa;stroke-width:4;fill:#eaf4ff}.p{stroke:#b45309;stroke-width:4;fill:#fff7ed}.lbl{font:22px 'DejaVu Sans',sans-serif;fill:#172b4d}.small{font:17px 'DejaVu Sans',sans-serif;fill:#334155}.title{font:bold 30px 'DejaVu Sans',sans-serif;fill:#102a43}.node{fill:#dc2626}</style></defs>
 <rect x="10" y="10" width="1080" height="630" rx="22" fill="#ffffff" stroke="#d8e1ea" stroke-width="2"/>
 <text x="550" y="55" text-anchor="middle" class="title">Conceptual 6T SRAM bit cell (functional connectivity)</text>
