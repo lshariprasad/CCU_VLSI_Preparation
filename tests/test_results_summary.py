@@ -43,6 +43,27 @@ class ResultsSummaryTests(unittest.TestCase):
             any("must not be labelled as an SRAM metric" in error for error in errors)
         )
 
+    def test_smoke_history_rejects_zero_transient_rows(self) -> None:
+        self.summary["smoke_test_history"][0]["transient_data_rows"] = 0
+        errors = validate_summary(self.summary)
+        self.assertTrue(
+            any("transient_data_rows must be a positive integer" in error for error in errors)
+        )
+
+    def test_smoke_history_requires_full_source_commit_sha(self) -> None:
+        self.summary["smoke_test_history"][0]["source_commit"] = "fdf9582"
+        errors = validate_summary(self.summary)
+        self.assertTrue(
+            any("source_commit must be a 40-character hexadecimal SHA" in error for error in errors)
+        )
+
+    def test_smoke_history_must_retain_solver_only_disclosure(self) -> None:
+        self.summary["smoke_test_history"][0]["scope"] = "functional SRAM validation"
+        errors = validate_summary(self.summary)
+        self.assertTrue(
+            any("scope must retain the smoke-test limitation" in error for error in errors)
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
