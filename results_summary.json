@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-03",
+  "updated_on": "2026-12-02",
   "evidence_status": "NOT_YET_VALIDATED",
   "model_scope": "Generic Level-1 MOSFET models only. No foundry PDK, FinFET, Cadence, PVT, Monte Carlo or silicon results are represented.",
   "metric_policy": "HSNM, RSNM, WSNM and write/read-trip values remain null until supported by committed full-cell numeric exports, reproducible extraction scripts and recorded simulator provenance.",
@@ -73,18 +73,6 @@
       "analysis_seconds": 0.0151348,
       "elapsed_seconds": 0.018,
       "scope": "The dedicated ci/ngspice/6t_transient_smoke.cir solver smoke test only. It does not validate functional write, hold, read, HSNM, RSNM, WSNM or trip-point behaviour."
-    },
-    {
-      "recorded_on": "2026-12-02",
-      "status": "PASS",
-      "tool": "ngspice",
-      "version": "45.2",
-      "workflow_run_url": "https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/runs/46941874676",
-      "source_commit": "ef290d0bf97a14dba76fb5862a31329102eb4e83",
-      "transient_data_rows": 3262,
-      "analysis_seconds": 0.0121244,
-      "elapsed_seconds": 0.014,
-      "scope": "The dedicated ci/ngspice/6t_transient_smoke.cir solver smoke test only. It does not validate functional write, hold, read, HSNM, RSNM, WSNM or trip-point behaviour."
     }
   ],
   "latest_ci_smoke_test": {
@@ -92,11 +80,11 @@
     "status": "PASS",
     "tool": "ngspice",
     "version": "45.2",
-    "workflow_run_url": "https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/runs/46941874676",
-    "source_commit": "ef290d0bf97a14dba76fb5862a31329102eb4e83",
+    "workflow_run_url": "https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/runs/46872354897",
+    "source_commit": "9667e58f77b369b3cc9b9e1f8079aac1ec496257",
     "transient_data_rows": 3262,
-    "analysis_seconds": 0.0121244,
-    "elapsed_seconds": 0.014,
+    "analysis_seconds": 0.0151348,
+    "elapsed_seconds": 0.018,
     "scope": "The dedicated ci/ngspice/6t_transient_smoke.cir solver smoke test only. It does not validate functional write, hold, read, HSNM, RSNM, WSNM or trip-point behaviour."
   }
 }
