@@ -1,0 +1,47 @@
+* CI-only ngspice-compatible transient smoke deck for the educational 6T SRAM topology.
+* Ported from the historical LTspice stimulus without modifying the historical source.
+* Generic Level-1 MOSFET models only; this smoke test is not a validated memory operation
+* and does not extract HSNM, RSNM, WSNM, power, timing or silicon metrics.
+
+VDD VDD 0 DC 1.8
+
+* Word line: write window, idle/hold window, then read window.
+VWL WL 0 PWL(0 0 0.9n 0 1n 1.8 4.9n 1.8 5n 0 9n 0 9.1n 1.8 12.9n 1.8 13n 0 16n 0)
+
+* Write enable.
+VWE WE 0 PWL(0 0 0.9n 0 1n 1.8 4.9n 1.8 5n 0 16n 0)
+
+* Bitline precharge control.
+VPRE PRE 0 PWL(0 0 6n 0 6.1n 1.8 8.9n 1.8 9n 0 16n 0)
+
+* Write data sources and switches.
+VBLDRV BLSRC 0 DC 0
+VBLBDRV BLBSRC 0 DC 1.8
+SWRITE1 BLSRC BL WE 0 SWMOD
+SWRITE2 BLBSRC BLB WE 0 SWMOD
+
+* Precharge switches and bitline capacitance.
+SPRE1 VDD BL PRE 0 SWMOD
+SPRE2 VDD BLB PRE 0 SWMOD
+CBL BL 0 20f
+CBLB BLB 0 20f
+
+* Six-transistor cell.
+M1 Q QB 0 0 NM W=2u L=0.18u
+M3 QB Q 0 0 NM W=2u L=0.18u
+M2 Q QB VDD VDD PM W=1u L=0.18u
+M4 QB Q VDD VDD PM W=1u L=0.18u
+M5 Q WL BL 0 NM W=2u L=0.18u
+M6 QB WL BLB 0 NM W=2u L=0.18u
+
+* Generic Level-1 models, matching the historical baseline.
+.model NM NMOS (LEVEL=1 VTO=0.45 KP=200u LAMBDA=0.02)
+.model PM PMOS (LEVEL=1 VTO=-0.45 KP=100u LAMBDA=0.02)
+.model SWMOD SW(Ron=10 Roff=1G Vt=0.9 Vh=0.05)
+
+.ic V(Q)=1.8 V(QB)=0 V(BL)=1.8 V(BLB)=1.8
+
+* ngspice expects a positive print step; the LTspice deck's zero step is not portable.
+.tran 5p 16n 0 5p uic
+.save V(Q) V(QB) V(BL) V(BLB) V(WL) V(WE) V(PRE)
+.end
