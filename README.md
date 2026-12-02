@@ -135,3 +135,8 @@ LTspice batch command on Windows (adapt executable location):
 scripts/                 Repository and link validation
 windows/                 Windows PowerShell and Git Bash helpers
 ```
+
+
+## Machine-readable results contract
+
+[`results_summary.json`](results_summary.json) is the single machine-readable source for HSNM, RSNM, WSNM and write/read-trip metrics. Unvalidated values remain JSON `null` and are checked by the dedicated results-summary CI workflow. The historical 0.6442 V mirrored single-inverter VTC estimate is kept separately in `historical_reference`; it is not a full-cell SRAM stability metric. The ngspice run recorded in the JSON is a solver smoke test only, not functional write, hold, read or SNM validation.

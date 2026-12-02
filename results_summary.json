@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-02",
+  "evidence_status": "NOT_YET_VALIDATED",
+  "model_scope": "Generic Level-1 MOSFET models only. No foundry PDK, FinFET, Cadence, PVT, Monte Carlo or silicon results are represented.",
+  "metric_policy": "HSNM, RSNM, WSNM and write/read-trip values remain null until supported by committed full-cell numeric exports, reproducible extraction scripts and recorded simulator provenance.",
+  "metrics": {
+    "hsnm_v": null,
+    "rsnm_v": null,
+    "wsnm_v": null,
+    "write_trip_v": null,
+    "read_trip_v": null
+  },
+  "metric_sources": {
+    "hsnm_v": [],
+    "rsnm_v": [],
+    "wsnm_v": [],
+    "write_trip_v": [],
+    "read_trip_v": []
+  },
+  "historical_reference": {
+    "single_inverter_vtc_estimate_v": 0.6442,
+    "meaning": "Mirrored single-inverter VTC estimate only; not full-cell 6T SRAM HSNM or another SRAM stability metric.",
+    "is_validated_sram_metric": false,
+    "source_paths": [
+      "README.md",
+      "04_Research_Documentation/Validation_Audit.md"
+    ]
+  },
+  "ci_smoke_test": {
+    "status": "PASS",
+    "tool": "ngspice",
+    "version": "45.2",
+    "workflow_run_url": "https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/runs/46841677018",
+    "source_commit": "a80b15b1419f2ce2a80ce94620696fa4c3d85574",
+    "transient_data_rows": 3262,
+    "elapsed_seconds": 0.018,
+    "scope": "The dedicated ci/ngspice/6t_transient_smoke.cir solver smoke test only. It does not validate functional write, hold, read, HSNM, RSNM, WSNM or trip-point behaviour."
+  }
+}
