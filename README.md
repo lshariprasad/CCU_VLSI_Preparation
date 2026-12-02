@@ -2,6 +2,8 @@
 
 [![Simulator](https://img.shields.io/badge/simulator-LTspice-blue)](https://www.analog.com/ltspice) [![Model](https://img.shields.io/badge/MOSFET-generic%20Level--1-lightgrey)](#limitations) [![New SNM results](https://img.shields.io/badge/new%20SNM%20results-NOT%20YET%20RUN-orange)](#results-status)
 
+[![ngspice CI](https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/workflows/run-sram-simulations.yml/badge.svg?branch=main)](https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/workflows/run-sram-simulations.yml?query=branch%3Amain) [![Results validation](https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/workflows/validate-results-summary.yml/badge.svg?branch=main)](https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/workflows/validate-results-summary.yml?query=branch%3Amain) [![Portfolio build](https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/workflows/build-portfolio.yml/badge.svg?branch=portfolio-upgrade)](https://github.com/lshariprasad/CCU_VLSI_Preparation/actions/workflows/build-portfolio.yml?query=branch%3Aportfolio-upgrade)
+
 Educational VLSI portfolio examining a conventional six-transistor SRAM cell, CMOS inverter transfer characteristics and static stability methodology. Existing historical LTspice experiments are retained; new benches and analysis scripts are added with unambiguous evidence status.
 
 > **Integrity note:** the historical **0.6442 V** quantity is a mirrored single-inverter VTC estimate only. It is **not** validated full-cell 6T SRAM HSNM. No full-cell HSNM, RSNM or WSNM result is claimed.
