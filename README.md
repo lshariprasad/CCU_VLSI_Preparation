@@ -176,4 +176,4 @@ See [verified reference register](05_References/references.md), [BibTeX database
 
 Released under the [MIT Licence](LICENSE).
 
-Author: **[FULL NAME AS ON PASSPORT]** (identity spelling requires manual confirmation). Repository maintainer: [@lshariprasad](https://github.com/lshariprasad).
+Author: **Hari Prasad L S** (name used in this portfolio; legal-document spelling has not been independently verified). Repository maintainer: [@lshariprasad](https://github.com/lshariprasad).
